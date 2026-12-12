@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#4361ee" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.1/css/bootstrap.min.css" />
+    <title>Visitor Registration</title>
+    <style>
+        /* ── ROOT ── */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --primary-light: #e8ecff;
+            --bg: #f2f4f8;
+            --card-bg: #ffffff;
+            --text: #1a1a2e;
+            --text-light: #6c7a8a;
+            --border: #e2e6ee;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --radius: 16px;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            padding-top: calc(64px + var(--safe-top));
+            padding-bottom: calc(20px + var(--safe-bottom));
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ── HEADER ── */
+        .app-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1050;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 16px;
+            padding-top: calc(12px + var(--safe-top));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(67, 97, 238, 0.25);
+            height: auto;
+            min-height: 64px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .app-header .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .app-header .brand img {
+            height: 36px;
+            width: auto;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2px;
+        }
+
+        .app-header .brand .title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+        }
+
+        .capital-text {
+            color: #351c75;
+        }
+        .spindles-text {
+            color: red;
+        }
+
+        .app-header .time-badge {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* ── MAIN ── */
+        .app-content {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 12px 16px 20px;
+        }
+
+        /* ── CARDS ── */
+        .form-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 18px 16px 16px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.2s;
+        }
+
+        .form-card .card-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-card .card-title .badge-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        /* ── FORM ELEMENTS ── */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ── BORDERED FIELD ── */
+        .form-group.bordered-field {
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            background: #fafbfc;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group.bordered-field:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.08);
+        }
+
+        /* ── LABELS ── */
+        label {
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--text);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        label .required-star {
+            color: #e74c3c;
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+
+        label .hint {
+            font-weight: 400;
+            color: var(--text-light);
+            font-size: 0.7rem;
+            margin-left: 4px;
+        }
+
+        /* ── RADIO GROUP ── */
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            padding-top: 2px;
+        }
+
+        .radio-group .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            padding: 5px 10px 5px 6px;
+            border-radius: 30px;
+            border: 1.5px solid var(--border);
+            background: #fafbfc;
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+            touch-action: manipulation;
+            user-select: none;
+        }
+
+        .radio-group .radio-option:hover {
+            border-color: #b0b8cc;
+        }
+
+        .radio-group .radio-option input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 17px;
+            height: 17px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            margin: 0;
+            padding: 0;
+            flex-shrink: 0;
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+            background: #fff;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .radio-group .radio-option input[type="radio"]:checked {
+            border-color: var(--primary);
+            background: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+        }
+
+        .radio-group .radio-option input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #fff;
+        }
+
+        .radio-group .radio-option input[type="radio"]:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .radio-group .radio-option.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .radio-group .radio-option .radio-label {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--text);
+            cursor: pointer;
+            padding-right: 2px;
+        }
+
+        /* ── OTHER INPUT (inline with radio) ── */
+        .radio-other-wrapper {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            width: 100%;
+            margin-top: 4px;
+        }
+
+        .radio-other-wrapper .radio-option {
+            flex-shrink: 0;
+            font-size: 0.85rem;
+            padding: 5px 10px 5px 6px;
+        }
+
+        .radio-other-wrapper .radio-option input[type="radio"] {
+            width: 17px;
+            height: 17px;
+        }
+
+        .radio-other-wrapper .radio-option .radio-label {
+            font-size: 0.85rem;
+        }
+
+        .radio-other-wrapper input.form-control {
+            flex: 1;
+            min-width: 120px;
+            padding: 8px 12px;
+            font-size: 0.88rem;
+            min-height: 40px;
+            border-radius: 30px;
+            border: 1.5px solid var(--border);
+            background: #fafbfc;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .radio-other-wrapper input.form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+            outline: none;
+            background: #fff;
+        }
+
+        /* ── INPUTS ── */
+        input.form-control,
+        textarea.form-control {
+            width: 100%;
+            padding: 14px 14px;
+            font-size: 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            background: #fafbfc;
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            -webkit-appearance: none;
+            appearance: none;
+            height: auto;
+            min-height: 52px;
+            line-height: 1.4;
+        }
+
+        input.form-control:focus,
+        textarea.form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+            outline: none;
+            background: #fff;
+        }
+
+        textarea.form-control {
+            min-height: 80px;
+            resize: vertical;
+            padding: 12px 14px;
+        }
+
+        input[type="tel"]::-webkit-outer-spin-button,
+        input[type="tel"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="tel"] {
+            -moz-appearance: textfield;
+        }
+
+        /* ── CAMERA ── */
+        .camera-section {
+            text-align: center;
+            padding: 6px 0 2px;
+        }
+
+        .camera-section .camera-preview {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto 12px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #0b0e1a;
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--border);
+            transition: border-color 0.3s;
+        }
+
+        .camera-section .camera-preview.has-image {
+            border-color: var(--primary);
+            border-style: solid;
+        }
+
+        .camera-section .camera-preview video,
+        .camera-section .camera-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .camera-section .camera-preview .placeholder-text {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 16px;
+        }
+
+        .camera-section .camera-preview .placeholder-text .icon {
+            font-size: 2.4rem;
+            opacity: 0.6;
+        }
+
+        .camera-section .camera-preview .placeholder-text .retry-btn {
+            margin-top: 8px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .camera-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .camera-actions .btn-cam {
+            min-width: 120px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.15s, box-shadow 0.2s;
+            touch-action: manipulation;
+            cursor: pointer;
+            flex: 1 1 auto;
+            max-width: 180px;
+        }
+
+        .camera-actions .btn-cam:active {
+            transform: scale(0.96);
+        }
+
+        .btn-capture {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-capture:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.35);
+        }
+
+        .btn-capture:disabled {
+            opacity: 0.5;
+            transform: none;
+            pointer-events: none;
+        }
+
+        .btn-retake {
+            background: #eef1f5;
+            color: var(--text);
+        }
+
+        .btn-retake:hover {
+            background: #e2e6ee;
+        }
+
+        .btn-retake.hidden {
+            display: none;
+        }
+
+        .camera-status {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+
+        /* ── SUBMIT ── */
+        .btn-submit {
+            width: 100%;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 40px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+            transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+            touch-action: manipulation;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(67, 97, 238, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.97);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            transform: none;
+            pointer-events: none;
+        }
+
+        .btn-submit .spinner {
+            display: none;
+            width: 22px;
+            height: 22px;
+            border: 2.5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        .btn-submit.loading .spinner {
+            display: inline-block;
+        }
+
+        .btn-submit.loading .btn-text {
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── OTHER ── */
+        .d-none-imp {
+            display: none !important;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 420px) {
+            .app-header .brand .title {
+                font-size: 0.9rem;
+            }
+            .app-header .time-badge {
+                font-size: 0.6rem;
+                padding: 2px 10px;
+            }
+            .app-content {
+                padding: 8px 12px 16px;
+            }
+            .form-card {
+                padding: 14px 12px;
+            }
+            input.form-control,
+            textarea.form-control {
+                padding: 12px 12px;
+                font-size: 0.95rem;
+                min-height: 48px;
+            }
+
+            .form-group.bordered-field {
+                padding: 10px 12px;
+            }
+
+            .radio-group .radio-option {
+                font-size: 0.8rem;
+                padding: 4px 8px 4px 5px;
+                gap: 4px;
+            }
+            .radio-group .radio-option input[type="radio"] {
+                width: 15px;
+                height: 15px;
+            }
+            .radio-group .radio-option .radio-label {
+                font-size: 0.8rem;
+            }
+
+            .radio-other-wrapper .radio-option {
+                font-size: 0.8rem;
+                padding: 4px 8px 4px 5px;
+            }
+            .radio-other-wrapper .radio-option input[type="radio"] {
+                width: 15px;
+                height: 15px;
+            }
+            .radio-other-wrapper .radio-option .radio-label {
+                font-size: 0.8rem;
+            }
+            .radio-other-wrapper input.form-control {
+                min-width: 80px;
+                font-size: 0.83rem;
+                padding: 6px 10px;
+                min-height: 36px;
+            }
+
+            .camera-actions .btn-cam {
+                min-width: 100px;
+                padding: 10px 16px;
+                font-size: 0.85rem;
+            }
+            .btn-submit {
+                padding: 14px 16px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (min-width: 600px) {
+            body {
+                padding-top: calc(72px + var(--safe-top));
+            }
+            .app-content {
+                max-width: 520px;
+            }
+            .app-header .brand .title {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ── SWEETALERT ── */
+        .swal2-popup {
+            border-radius: 20px !important;
+            padding: 24px 20px 20px !important;
+            max-width: 90vw !important;
+        }
+        .swal2-title {
+            font-size: 1.2rem !important;
+        }
+        .swal2-content {
+            font-size: 0.95rem !important;
+        }
+        .swal2-confirm,
+        .swal2-cancel {
+            border-radius: 40px !important;
+            padding: 12px 28px !important;
+            font-weight: 600 !important;
+            min-width: 100px !important;
+        }
+        .swal2-timer-progress-bar {
+            height: 4px !important;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .hidden-radio-group {
+            display: none !important;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+    </script>
+</head>
+<body>
+
+    <!-- ====== HEADER ====== -->
+    <header class="app-header">
+        <div class="brand">
+            <img src="https://i.ibb.co/kqk8TvC/original-size.png" alt="Logo" />
+            <div class="title">
+                Welcome to <span class="capital-text">Capital</span> <span class="spindles-text">Spindles</span>
+            </div>
+        </div>
+        <div class="time-badge" id="currentDateTime">--:--</div>
+    </header>
+
+    <!-- ====== MAIN CONTENT ====== -->
+    <main class="app-content">
+
+        <!-- ====== CAMERA CARD ====== -->
+        <section class="form-card" id="cameraCard">
+            <div class="card-title">
+                <span class="badge-dot"></span> Selfie Capture
+                <span style="font-weight:400;font-size:0.7rem;color:var(--text-light);margin-left:auto;">required</span>
+            </div>
+            <div class="camera-section">
+                <div class="camera-preview" id="cameraPreview">
+                    <video id="webcam" autoplay playsinline muted style="display:none;"></video>
+                    <img id="previewImage" src="" alt="Preview" style="display:none;" />
+                    <canvas id="canvas" style="display:none;"></canvas>
+                    <div class="placeholder-text" id="placeholderText">
+                        <span class="icon">📸</span>
+                        <span>Tap "Capture" to take a selfie</span>
+                    </div>
+                </div>
+
+                <div class="camera-actions">
+                    <button class="btn-cam btn-capture" id="captureBtn">📸 Capture</button>
+                    <button class="btn-cam btn-retake hidden" id="retakeBtn">⟳ Retake</button>
+                </div>
+                <div class="camera-status" id="cameraStatus">Camera ready</div>
+            </div>
+        </section>
+
+        <!-- ====== FORM CARD ====== -->
+        <section class="form-card">
+            <div class="card-title">
+                <span class="badge-dot"></span> Visitor Details
+            </div>
+
+            <form id="userForm" novalidate>
+
+                <!-- Company -->
+                <div class="form-group bordered-field">
+                    <label>Company Name <span class="required-star">*</span></label>
+                    <input type="text" id="company" class="form-control" placeholder="e.g. ABC Pvt Ltd" autocomplete="off" required />
+                </div>
+
+                <!-- Name -->
+                <div class="form-group bordered-field">
+                    <label>Full Name <span class="required-star">*</span></label>
+                    <input type="text" id="name" class="form-control" placeholder="Your full name" autocomplete="off" required />
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group bordered-field">
+                    <label>Mobile Number <span class="required-star">*</span> <span class="hint">(WhatsApp)</span></label>
+                    <input type="tel" id="phone" class="form-control" placeholder="10-digit mobile number" autocomplete="off" required pattern="[0-9]{10}" />
+                </div>
+
+                <div class="form-group bordered-field">
+                    <label>Alternate Number <span class="hint">(optional)</span></label>
+                    <input type="tel" id="altPhone" class="form-control" placeholder="Alternate contact" autocomplete="off" />
+                </div>
+
+                <!-- Purpose → RADIO -->
+                <div class="form-group bordered-field">
+                    <label>Purpose of Visit <span class="required-star">*</span></label>
+                    <div class="radio-group" id="purposeRadioGroup">
+                        <!-- populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Interview Post → RADIO (conditional) -->
+                <div class="form-group bordered-field" id="interviewDiv" style="display:none;">
+                    <label>Interview Post <span class="required-star">*</span></label>
+                    <div class="radio-group" id="interviewPostRadioGroup">
+                        <!-- populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Whom to Meet → RADIO -->
+                <div class="form-group bordered-field">
+                    <label>Whom to Meet? <span class="required-star">*</span></label>
+                    <div class="radio-group" id="whomRadioGroup">
+                        <label class="radio-option" data-value="Yogesh Sir">
+                            <input type="radio" name="whom" value="Yogesh Sir" />
+                            <span class="radio-label">Yogesh Sir</span>
+                        </label>
+                        <label class="radio-option" data-value="Sudhir Ji">
+                            <input type="radio" name="whom" value="Sudhir Ji" />
+                            <span class="radio-label">Sudhir Ji</span>
+                        </label>
+                        <label class="radio-option" data-value="Other">
+                            <input type="radio" name="whom" value="Other" />
+                            <span class="radio-label">Other</span>
+                        </label>
+                    </div>
+                    <!-- Other Whom to Meet (inline) -->
+                    <div class="radio-other-wrapper" id="otherWhomWrapper" style="display:none;">
+                        <label class="radio-option" style="border-color:var(--primary);background:var(--primary-light);">
+                            <input type="radio" name="whom" value="Other" checked disabled style="opacity:0.5;" />
+                            <span class="radio-label" style="color:var(--primary);">Other</span>
+                        </label>
+                        <input type="text" id="otherWhomToMeet" class="form-control" placeholder="Enter person's name" autocomplete="off" />
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="form-group bordered-field">
+                    <label>Full Address <span class="required-star">*</span></label>
+                    <textarea id="address" class="form-control" placeholder="Your complete address" required></textarea>
+                </div>
+
+                <!-- ====== SUBMIT ====== -->
+                <div class="form-group" style="margin-top:8px;">
+                    <button class="btn-submit" id="submitBTN" type="button">
+                        <span class="spinner"></span>
+                        <span class="btn-text">Submit</span>
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- ====== JAVASCRIPT ====== -->
+    <script>
+        // ─── CONFIG ─────────────────────────────────────────────────
+        // Paste your Apps Script Web App URL (ends with /exec) here.
+        const API_URL = 'https://script.google.com/macros/s/PASTE_DEPLOYMENT_ID_HERE/exec';
+
+        // ─── API helpers (replace google.script.run) ───────────────
+        function apiGet(action) {
+            return fetch(API_URL + '?action=' + encodeURIComponent(action), { method: 'GET' })
+                .then(function(res) {
+                    if (!res.ok) throw new Error('Server error ' + res.status);
+                    return res.json();
+                });
+        }
+
+        function apiPost(action, data) {
+            // Plain-text body = "simple request" → no CORS preflight with Apps Script
+            return fetch(API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: action, data: data || {} })
+                })
+                .then(function(res) {
+                    if (!res.ok) throw new Error('Server error ' + res.status);
+                    return res.json();
+                });
+        }
+
+        // ─── DOM refs ───────────────────────────────────────────────
+        const video = document.getElementById('webcam');
+        const canvas = document.getElementById('canvas');
+        const previewImg = document.getElementById('previewImage');
+        const placeholder = document.getElementById('placeholderText');
+        const previewContainer = document.getElementById('cameraPreview');
+
+        const captureBtn = document.getElementById('captureBtn');
+        const retakeBtn = document.getElementById('retakeBtn');
+        const cameraStatus = document.getElementById('cameraStatus');
+
+        const company = document.getElementById('company');
+        const nameEl = document.getElementById('name');
+        const phone = document.getElementById('phone');
+        const altPhone = document.getElementById('altPhone');
+        const address = document.getElementById('address');
+        const submitBtn = document.getElementById('submitBTN');
+
+        const purposeRadioGroup = document.getElementById('purposeRadioGroup');
+        const interviewRadioGroup = document.getElementById('interviewPostRadioGroup');
+        const interviewDiv = document.getElementById('interviewDiv');
+        const whomRadioGroup = document.getElementById('whomRadioGroup');
+        const otherWhomWrapper = document.getElementById('otherWhomWrapper');
+        const otherWhomInput = document.getElementById('otherWhomToMeet');
+
+        let stream = null;
+        let imageDataUrl = null;
+        let isCameraReady = false;
+
+        // ─── DateTime ──────────────────────────────────────────────
+        function updateDateTime() {
+            const now = new Date();
+            const opts = {
+                weekday: 'short',
+                day: 'numeric',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            };
+            document.getElementById('currentDateTime').textContent = now.toLocaleString('en-IN', opts);
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        // ─── Webcam ─────────────────────────────────────────────────
+        async function startWebcam() {
+            try {
+                if (stream) {
+                    stream.getTracks().forEach(t => t.stop());
+                }
+                const constraints = {
+                    video: {
+                        facingMode: 'user',
+                        width: { ideal: 640 },
+                        height: { ideal: 480 }
+                    },
+                    audio: false
+                };
+                stream = await navigator.mediaDevices.getUserMedia(constraints);
+                video.srcObject = stream;
+                await video.play();
+                video.style.display = 'block';
+                previewImg.style.display = 'none';
+                placeholder.style.display = 'none';
+                previewContainer.classList.remove('has-image');
+                isCameraReady = true;
+                captureBtn.disabled = false;
+                captureBtn.classList.remove('hidden');
+                retakeBtn.classList.add('hidden');
+                cameraStatus.textContent = '📷 Camera ready — tap Capture';
+                cameraStatus.style.color = 'var(--text-light)';
+            } catch (err) {
+                console.error('Camera error:', err);
+                cameraStatus.textContent = '⚠️ Camera unavailable. Please allow camera access.';
+                cameraStatus.style.color = '#e74c3c';
+                isCameraReady = false;
+                captureBtn.disabled = true;
+                video.style.display = 'none';
+                previewImg.style.display = 'none';
+                placeholder.style.display = 'flex';
+                placeholder.innerHTML = `
+                    <span class="icon">🚫</span>
+                    <span>Camera access denied or not available</span>
+                    <button class="retry-btn" id="retryCameraBtn">📷 Retry Camera</button>
+                `;
+                document.getElementById('retryCameraBtn').addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    startWebcam();
+                });
+            }
+        }
+
+        // ─── Capture ─────────────────────────────────────────────────
+        captureBtn.addEventListener('click', function() {
+            if (!isCameraReady || !stream) {
+                Swal.fire('Camera Not Ready', 'Please wait for the camera to load.', 'warning');
+                return;
+            }
+
+            const vw = video.videoWidth || 640;
+            const vh = video.videoHeight || 480;
+            canvas.width = vw;
+            canvas.height = vh;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, vw, vh);
+            imageDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+
+            previewImg.src = imageDataUrl;
+            previewImg.style.display = 'block';
+            video.style.display = 'none';
+            placeholder.style.display = 'none';
+            previewContainer.classList.add('has-image');
+
+            if (stream) {
+                stream.getTracks().forEach(t => t.stop());
+                stream = null;
+                isCameraReady = false;
+            }
+
+            captureBtn.classList.add('hidden');
+            retakeBtn.classList.remove('hidden');
+            cameraStatus.textContent = '✅ Selfie captured';
+            cameraStatus.style.color = '#2ecc71';
+        });
+
+        // ─── Retake ──────────────────────────────────────────────────
+        retakeBtn.addEventListener('click', function() {
+            imageDataUrl = null;
+            previewImg.style.display = 'none';
+            previewContainer.classList.remove('has-image');
+            retakeBtn.classList.add('hidden');
+            captureBtn.classList.remove('hidden');
+            cameraStatus.textContent = '📷 Restarting camera...';
+            cameraStatus.style.color = 'var(--text-light)';
+            startWebcam();
+        });
+
+        // ─── Helper: build radio group ─────────────────────────────
+        function buildRadioGroup(container, options, name, required) {
+            container.innerHTML = '';
+            options.forEach(function(value) {
+                const label = document.createElement('label');
+                label.className = 'radio-option';
+                label.dataset.value = value;
+
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = name;
+                input.value = value;
+                if (required) input.required = true;
+
+                const span = document.createElement('span');
+                span.className = 'radio-label';
+                span.textContent = value;
+
+                label.appendChild(input);
+                label.appendChild(span);
+                container.appendChild(label);
+            });
+
+            // Click on label toggles radio
+            container.querySelectorAll('.radio-option').forEach(function(label) {
+                label.addEventListener('click', function(e) {
+                    const radio = this.querySelector('input[type="radio"]');
+                    if (radio && !e.target.matches('input[type="radio"]')) {
+                        radio.checked = true;
+                        radio.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                    container.querySelectorAll('.radio-option').forEach(el => el.classList.remove('selected'));
+                    if (radio && radio.checked) {
+                        this.classList.add('selected');
+                    }
+                });
+                const radio = label.querySelector('input[type="radio"]');
+                if (radio) {
+                    radio.addEventListener('change', function() {
+                        container.querySelectorAll('.radio-option').forEach(el => el.classList.remove(
+                        'selected'));
+                        if (this.checked) {
+                            this.closest('.radio-option').classList.add('selected');
+                        }
+                    });
+                }
+            });
+        }
+
+        // ─── Populate radio groups ──────────────────────────────────
+        function populateRadios() {
+            apiGet('options')
+                .then(function(data) {
+                    if (!data || data.status === 'error' || !data.purposes) {
+                        throw new Error((data && data.message) || 'Invalid options data');
+                    }
+                    // Purpose
+                    buildRadioGroup(purposeRadioGroup, data.purposes, 'purpose', true);
+
+                    // Interview Post
+                    buildRadioGroup(interviewRadioGroup, data.interviewPosts, 'interviewPost', true);
+                    // Initially hidden
+                    interviewDiv.style.display = 'none';
+                    interviewRadioGroup.querySelectorAll('input').forEach(inp => inp.required = false);
+
+                    // ── Purpose change → show/hide interview ──
+                    purposeRadioGroup.addEventListener('change', function(e) {
+                        const selected = e.target.value;
+                        if (selected === 'Interview') {
+                            interviewDiv.style.display = 'block';
+                            interviewRadioGroup.querySelectorAll('input').forEach(inp => inp.required = true);
+                            interviewRadioGroup.querySelectorAll('input').forEach(inp => inp.checked = false);
+                            interviewRadioGroup.querySelectorAll('.radio-option').forEach(el => el.classList
+                                .remove('selected'));
+                        } else {
+                            interviewDiv.style.display = 'none';
+                            interviewRadioGroup.querySelectorAll('input').forEach(inp => {
+                                inp.required = false;
+                                inp.checked = false;
+                            });
+                            interviewRadioGroup.querySelectorAll('.radio-option').forEach(el => el.classList
+                                .remove('selected'));
+                        }
+                    });
+
+                    // ── Whom to Meet logic ──
+                    whomRadioGroup.addEventListener('change', function(e) {
+                        const val = e.target.value;
+                        if (val === 'Other') {
+                            otherWhomWrapper.style.display = 'flex';
+                            otherWhomInput.required = true;
+                            const wrapperRadio = otherWhomWrapper.querySelector('input[type="radio"]');
+                            if (wrapperRadio) {
+                                wrapperRadio.checked = true;
+                                whomRadioGroup.querySelectorAll('input[type="radio"]').forEach(inp => {
+                                    if (inp.value !== 'Other') inp.checked = false;
+                                });
+                                whomRadioGroup.querySelectorAll('.radio-option').forEach(el => el.classList
+                                    .remove('selected'));
+                                otherWhomWrapper.querySelector('.radio-option').classList.add('selected');
+                            }
+                            otherWhomInput.focus();
+                        } else {
+                            otherWhomWrapper.style.display = 'none';
+                            otherWhomInput.required = false;
+                            otherWhomInput.value = '';
+                            const wrapperRadio = otherWhomWrapper.querySelector('input[type="radio"]');
+                            if (wrapperRadio) wrapperRadio.checked = false;
+                            otherWhomWrapper.querySelector('.radio-option')?.classList.remove('selected');
+                        }
+                    });
+
+                    const wrapperRadio = otherWhomWrapper.querySelector('input[type="radio"]');
+                    if (wrapperRadio) {
+                        wrapperRadio.addEventListener('change', function() {
+                            if (this.checked) {
+                                whomRadioGroup.querySelectorAll('input[type="radio"]').forEach(inp => {
+                                    inp.checked = false;
+                                });
+                                whomRadioGroup.querySelectorAll('.radio-option').forEach(el => el.classList
+                                    .remove('selected'));
+                                otherWhomWrapper.querySelector('.radio-option').classList.add('selected');
+                                otherWhomWrapper.style.display = 'flex';
+                                otherWhomInput.required = true;
+                                otherWhomInput.focus();
+                            } else {
+                                otherWhomWrapper.style.display = 'none';
+                                otherWhomInput.required = false;
+                                otherWhomInput.value = '';
+                                otherWhomWrapper.querySelector('.radio-option')?.classList.remove('selected');
+                            }
+                        });
+                    }
+
+                    whomRadioGroup.querySelectorAll('input[type="radio"]').forEach(inp => {
+                        inp.addEventListener('click', function() {
+                            if (this.value !== 'Other') {
+                                otherWhomWrapper.style.display = 'none';
+                                otherWhomInput.required = false;
+                                otherWhomInput.value = '';
+                                const wr = otherWhomWrapper.querySelector('input[type="radio"]');
+                                if (wr) wr.checked = false;
+                                otherWhomWrapper.querySelector('.radio-option')?.classList.remove(
+                                'selected');
+                            }
+                        });
+                    });
+
+                })
+                .catch(function(err) {
+                    console.error('Radio data error:', err);
+                    Swal.fire('Error', 'Failed to load options.', 'error');
+                });
+        }
+
+        // ─── Submit ──────────────────────────────────────────────────
+        submitBtn.addEventListener('click', function() {
+            const getSelectedRadio = (group) => {
+                const sel = group.querySelector('input[type="radio"]:checked');
+                return sel ? sel.value : '';
+            };
+
+            const purposeVal = getSelectedRadio(purposeRadioGroup);
+            const interviewVal = getSelectedRadio(interviewRadioGroup);
+
+            let whomVal = getSelectedRadio(whomRadioGroup);
+            const wrapperRadio = otherWhomWrapper.querySelector('input[type="radio"]');
+            if (wrapperRadio && wrapperRadio.checked) {
+                whomVal = 'Other';
+            }
+
+            const otherWhomVal = otherWhomInput.value.trim();
+
+            const data = {
+                company: company.value.trim(),
+                name: nameEl.value.trim(),
+                phone: phone.value.trim(),
+                altPhone: altPhone.value.trim(),
+                purpose: purposeVal,
+                interviewPost: interviewVal,
+                whom: whomVal,
+                otherWhomToMeet: otherWhomVal,
+                address: address.value.trim(),
+                image: imageDataUrl
+            };
+
+            // ── Validation ──
+            if (!data.company) return Swal.fire('Required', 'Please enter Company Name.', 'warning');
+            if (!data.name) return Swal.fire('Required', 'Please enter your Full Name.', 'warning');
+            if (!data.phone) return Swal.fire('Required', 'Please enter Mobile Number.', 'warning');
+            if (!/^\d{10}$/.test(data.phone)) return Swal.fire('Invalid', 'Enter a valid 10-digit mobile number.', 'warning');
+            if (data.altPhone && !/^\d{10}$/.test(data.altPhone)) return Swal.fire('Invalid',
+                'Alternate number must be 10 digits.', 'warning');
+            if (!data.purpose) return Swal.fire('Required', 'Please select Purpose of Visit.', 'warning');
+            if (data.purpose === 'Interview' && !data.interviewPost) return Swal.fire('Required',
+                'Please select the Interview Post.', 'warning');
+            if (!data.whom) return Swal.fire('Required', 'Please select Whom to Meet.', 'warning');
+            if (data.whom === 'Other' && !data.otherWhomToMeet) return Swal.fire('Required',
+                'Please enter the person\'s name.', 'warning');
+            if (!data.address) return Swal.fire('Required', 'Please enter your Full Address.', 'warning');
+            if (!data.image) return Swal.fire('Selfie Required', 'Please capture a selfie before submitting.', 'warning');
+
+            // ── Submit ──
+            submitBtn.disabled = true;
+            submitBtn.classList.add('loading');
+            submitBtn.querySelector('.btn-text').textContent = 'Submitting…';
+
+            Swal.fire({
+                title: '<span style="color:var(--primary);">⏳ Submitting</span>',
+                html: 'Please wait while we save your entry…',
+                timer: 15000,
+                timerProgressBar: true,
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                didOpen: () => { Swal.showLoading(); }
+            });
+
+            apiPost('submit', data)
+                .then(function(response) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('loading');
+                    submitBtn.querySelector('.btn-text').textContent = '✓ Submit Entry';
+                    Swal.close();
+
+                    if (response.status === 'success') {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Submitted!',
+                            text: 'Your entry has been saved successfully.',
+                            confirmButtonText: 'OK',
+                            confirmButtonColor: '#4361ee',
+                            timer: 3000,
+                            timerProgressBar: true
+                        });
+                        document.getElementById('userForm').reset();
+                        document.querySelectorAll('.radio-option').forEach(el => el.classList.remove('selected'));
+                        document.querySelectorAll('input[type="radio"]').forEach(inp => inp.checked = false);
+                        interviewDiv.style.display = 'none';
+                        otherWhomWrapper.style.display = 'none';
+                        otherWhomInput.required = false;
+                        otherWhomInput.value = '';
+                        imageDataUrl = null;
+                        previewImg.style.display = 'none';
+                        previewContainer.classList.remove('has-image');
+                        retakeBtn.classList.add('hidden');
+                        captureBtn.classList.remove('hidden');
+                        startWebcam();
+                        apiPost('onFormSubmit', {}).catch(function(e) {
+                            console.error('onFormSubmit error:', e);
+                        });
+                    } else {
+                        Swal.fire('Error', response.message || 'Something went wrong.', 'error');
+                    }
+                })
+                .catch(function(error) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('loading');
+                    submitBtn.querySelector('.btn-text').textContent = '✓ Submit Entry';
+                    Swal.close();
+                    Swal.fire('Error', 'Submission failed: ' + (error.message || error), 'error');
+                });
+        });
+
+        // ─── Init ────────────────────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', function() {
+            populateRadios();
+            startWebcam();
+
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden && !stream && !imageDataUrl) {
+                    startWebcam();
+                }
+            });
+        });
+
+        // ─── Keyboard: Enter → next field ──────────────────────────
+        document.querySelectorAll('input, textarea').forEach(function(el) {
+            el.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const form = this.closest('form');
+                    const fields = Array.from(form.querySelectorAll('input, textarea'));
+                    const idx = fields.indexOf(this);
+                    if (idx > -1 && idx < fields.length - 1) {
+                        fields[idx + 1].focus();
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
