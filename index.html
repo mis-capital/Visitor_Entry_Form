@@ -5,57 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="theme-color" content="#4361ee" />
+    <meta name="theme-color" content="#1e3a8a" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.1/css/bootstrap.min.css" />
-    <title>Visitor Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>Visitor Registration — Capital Spindles</title>
     <style>
-        /* ── ROOT ── */
+        /* ── DESIGN TOKENS ── */
         :root {
-            --primary: #4361ee;
-            --primary-dark: #3a56d4;
-            --primary-light: #e8ecff;
-            --bg: #f2f4f8;
-            --card-bg: #ffffff;
-            --text: #1a1a2e;
-            --text-light: #6c7a8a;
-            --border: #e2e6ee;
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-            --radius: 16px;
+            --primary: #2563eb;
+            --primary-deep: #1e3a8a;
+            --primary-dark: #1d4ed8;
+            --primary-light: #e0ebff;
+            --primary-ring: rgba(37, 99, 235, 0.14);
+            --brand-red: #dc2626;
+            --canvas: #eef3fc;
+            --surface: #ffffff;
+            --surface-subtle: #f3f7ff;
+            --surface-hover: #ebf2ff;
+            --text: #0f172a;
+            --text-secondary: #1e293b;
+            --text-muted: #64748b;
+            --border: #d5e2ff;
+            --border-hover: #b4cbff;
+            --field-icon: #6488d8;
+            --field-placeholder: #8ca3c9;
+            --border-subtle: rgba(37, 99, 235, 0.08);
+            --shadow-card: 0 4px 24px rgba(30, 58, 138, 0.06), 0 1px 3px rgba(30, 58, 138, 0.03);
+            --radius-card: 22px;
+            --radius-input: 14px;
             --safe-top: env(safe-area-inset-top, 0px);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
 
         html {
-            background: #e6ebf5;
+            background: #e2e8f0;
         }
 
         body {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-            background: var(--bg);
+            font-family: var(--font-body);
+            background: var(--canvas);
             color: var(--text);
             margin: 0 auto;
             max-width: 480px;
             padding: 0;
-            padding-top: calc(70px + var(--safe-top));
-            padding-bottom: calc(20px + var(--safe-bottom));
+            padding-top: calc(74px + var(--safe-top));
+            padding-bottom: calc(28px + var(--safe-bottom));
             min-height: 100vh;
             min-height: 100dvh;
             overflow-x: hidden;
             overscroll-behavior-y: contain;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            box-shadow: 0 0 32px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
         }
 
-        /* ── HEADER ── */
+        /* ── COMPACT MOBILE TOP BAR ── */
         .app-header {
             position: fixed;
             top: 0;
@@ -64,35 +80,44 @@
             width: 100%;
             max-width: 480px;
             z-index: 1050;
-            background: linear-gradient(135deg, #3b55e6 0%, #4361ee 100%);
-            color: #fff;
-            padding: 10px 14px;
+            background: linear-gradient(135deg, #172554 0%, #1e3a8a 52%, #2563eb 100%);
+            color: #ffffff;
+            padding: 10px 16px;
             padding-top: calc(10px + var(--safe-top));
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            box-shadow: 0 2px 12px rgba(67, 97, 238, 0.25);
-            height: auto;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.22);
             min-height: 64px;
         }
 
         .app-header .brand {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 10px;
             min-width: 0;
         }
 
-        .app-header .brand img {
+        .app-header .brand .logo-wrap {
             height: 38px;
             width: 38px;
-            object-fit: contain;
-            border-radius: 8px;
+            border-radius: 10px;
             background: #ffffff;
-            padding: 2px;
+            padding: 3px;
             flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+            overflow: hidden;
+        }
+
+        .app-header .brand img {
+            height: 100%;
+            width: 100%;
+            object-fit: contain;
+            display: block;
         }
 
         .app-header .brand .title {
@@ -104,10 +129,10 @@
         }
 
         .app-header .brand .welcome-label {
-            font-weight: 600;
-            font-size: 0.72rem;
+            font-weight: 500;
+            font-size: 0.7rem;
             letter-spacing: 0.2px;
-            color: rgba(255, 255, 255, 0.94);
+            color: rgba(255, 255, 255, 0.84);
             line-height: 1.1;
             white-space: nowrap;
         }
@@ -118,76 +143,118 @@
             gap: 4px;
             white-space: nowrap;
             background: #ffffff;
-            padding: 2px 8px;
-            border-radius: 6px;
+            padding: 2px 9px;
+            border-radius: 7px;
+            font-family: var(--font-display);
             font-weight: 800;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             letter-spacing: -0.2px;
             line-height: 1.25;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
         }
 
         .capital-text {
-            color: #1e3a8a;
+            color: var(--primary-deep);
         }
         .spindles-text {
-            color: #dc2626;
+            color: var(--brand-red);
         }
 
         .app-header .time-badge {
-            background: rgba(255, 255, 255, 0.20);
-            color: #ffffff;
-            padding: 4px 10px;
-            border-radius: 20px;
+            font-family: var(--font-mono);
+            color: rgba(255, 255, 255, 0.94);
             font-size: 0.68rem;
             font-weight: 600;
-            letter-spacing: 0.2px;
+            letter-spacing: -0.2px;
             white-space: nowrap;
             flex-shrink: 0;
             font-variant-numeric: tabular-nums;
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            text-align: right;
+            padding-left: 8px;
+            border-left: 1px solid rgba(255, 255, 255, 0.22);
         }
 
-        /* ── MAIN ── */
+        /* ── MAIN CONTENT ── */
         .app-content {
             width: 100%;
             max-width: 480px;
             margin: 0 auto;
-            padding: 10px 14px 20px;
+            padding: 12px 14px 24px;
         }
 
-        /* ── CARDS ── */
+        .page-intro {
+            padding: 2px 4px 12px;
+        }
+
+        .page-intro h1 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: var(--text);
+            margin: 0 0 3px;
+            line-height: 1.25;
+        }
+
+        .page-intro p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* ── ELEVATED SURFACE CARDS ── */
         .form-card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 18px 16px 16px;
+            background: var(--surface);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 20px 18px;
             margin-bottom: 14px;
-            border: 1px solid var(--border);
-            transition: box-shadow 0.2s;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .card-header-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.06);
         }
 
         .form-card .card-title {
-            font-size: 0.85rem;
+            font-family: var(--font-display);
+            font-size: 0.98rem;
             font-weight: 700;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 14px;
+            color: var(--text);
+            letter-spacing: -0.2px;
+            margin: 0;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .form-card .card-title .badge-dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--primary);
+        .card-step-num {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--primary);
         }
 
-        /* ── FORM ELEMENTS ── */
+        .card-meta {
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* ── FORM LAYOUT & SECTION RHYTHM ── */
+        .form-section-divider {
+            height: 1px;
+            background: rgba(15, 23, 42, 0.06);
+            margin: 20px 0 18px;
+        }
+
         .form-group {
             margin-bottom: 16px;
         }
@@ -196,197 +263,100 @@
             margin-bottom: 0;
         }
 
-        /* ── BORDERED FIELD ── */
-        .form-group.bordered-field {
-            border: 1.5px solid var(--border);
-            border-radius: 12px;
-            padding: 12px 14px;
-            background: #fafbfc;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .form-group.bordered-field:focus-within {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.08);
-        }
-
         /* ── LABELS ── */
         label {
             font-weight: 600;
-            font-size: 0.82rem;
-            color: var(--text);
-            margin-bottom: 5px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 7px;
             display: flex;
             align-items: center;
             gap: 4px;
+            letter-spacing: 0.01em;
         }
 
         label .required-star {
-            color: #e74c3c;
-            font-size: 1.1rem;
+            color: var(--brand-red);
+            font-size: 0.95rem;
             line-height: 1;
         }
 
         label .hint {
-            font-weight: 400;
-            color: var(--text-light);
-            font-size: 0.7rem;
-            margin-left: 4px;
-        }
-
-        /* ── RADIO GROUP ── */
-        .radio-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 10px;
-            padding-top: 2px;
-        }
-
-        .radio-group .radio-option {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            padding: 5px 10px 5px 6px;
-            border-radius: 30px;
-            border: 1.5px solid var(--border);
-            background: #fafbfc;
-            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-            touch-action: manipulation;
-            user-select: none;
-        }
-
-        .radio-group .radio-option:hover {
-            border-color: #b0b8cc;
-        }
-
-        .radio-group .radio-option input[type="radio"] {
-            appearance: none;
-            -webkit-appearance: none;
-            width: 17px;
-            height: 17px;
-            border: 2px solid var(--border);
-            border-radius: 50%;
-            margin: 0;
-            padding: 0;
-            flex-shrink: 0;
-            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-            background: #fff;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .radio-group .radio-option input[type="radio"]:checked {
-            border-color: var(--primary);
-            background: var(--primary);
-            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
-        }
-
-        .radio-group .radio-option input[type="radio"]:checked::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: #fff;
-        }
-
-        .radio-group .radio-option input[type="radio"]:focus-visible {
-            outline: 2px solid var(--primary);
-            outline-offset: 2px;
-        }
-
-        .radio-group .radio-option.selected {
-            border-color: var(--primary);
-            background: var(--primary-light);
-        }
-
-        .radio-group .radio-option .radio-label {
             font-weight: 500;
-            font-size: 0.85rem;
-            color: var(--text);
-            cursor: pointer;
-            padding-right: 2px;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            margin-left: 2px;
         }
 
-        /* ── OTHER INPUT (inline with radio) ── */
-        .radio-other-wrapper {
+        /* ── MODERN INPUTS WITH LEADING ICONS ── */
+        .input-wrap {
+            position: relative;
             display: flex;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 6px 10px;
-            width: 100%;
-            margin-top: 4px;
         }
 
-        .radio-other-wrapper .radio-option {
-            flex-shrink: 0;
-            font-size: 0.85rem;
-            padding: 5px 10px 5px 6px;
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--field-icon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            transition: color 0.18s ease;
         }
 
-        .radio-other-wrapper .radio-option input[type="radio"] {
-            width: 17px;
-            height: 17px;
+        .input-wrap.textarea-wrap .input-icon {
+            top: 15px;
+            align-items: flex-start;
         }
 
-        .radio-other-wrapper .radio-option .radio-label {
-            font-size: 0.85rem;
+        .input-wrap:focus-within .input-icon {
+            color: var(--primary);
         }
 
-        .radio-other-wrapper input.form-control {
-            flex: 1;
-            min-width: 120px;
-            padding: 8px 12px;
-            font-size: 0.88rem;
-            min-height: 40px;
-            border-radius: 30px;
-            border: 1.5px solid var(--border);
-            background: #fafbfc;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .radio-other-wrapper input.form-control:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
-            outline: none;
-            background: #fff;
-        }
-
-        /* ── INPUTS ── */
         input.form-control,
         textarea.form-control {
             width: 100%;
-            padding: 14px 14px;
+            font-family: var(--font-body);
+            padding: 13px 14px;
             font-size: 1rem;
+            font-weight: 500;
             border: 1.5px solid var(--border);
-            border-radius: 12px;
-            background: #fafbfc;
+            border-radius: var(--radius-input);
+            background: var(--surface-subtle);
             color: var(--text);
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
             -webkit-appearance: none;
             appearance: none;
-            height: auto;
-            min-height: 52px;
+            min-height: 50px;
             line-height: 1.4;
+        }
+
+        .input-wrap input.form-control,
+        .input-wrap textarea.form-control {
+            padding-left: 42px;
+        }
+
+        input.form-control::placeholder,
+        textarea.form-control::placeholder {
+            color: var(--field-placeholder);
+            font-weight: 400;
         }
 
         input.form-control:focus,
         textarea.form-control:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+            box-shadow: 0 0 0 4px var(--primary-ring);
             outline: none;
-            background: #fff;
+            background: #ffffff;
         }
 
         textarea.form-control {
-            min-height: 80px;
+            min-height: 84px;
             resize: vertical;
-            padding: 12px 14px;
+            padding-top: 13px;
+            padding-bottom: 13px;
         }
 
         input[type="tel"]::-webkit-outer-spin-button,
@@ -398,17 +368,151 @@
             -moz-appearance: textfield;
         }
 
+        /* ── TACTILE RADIO OPTION CHIPS ── */
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 2px;
+        }
+
+        .radio-group .radio-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.84rem;
+            min-height: 44px;
+            padding: 8px 14px 8px 11px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--surface-subtle);
+            transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+            touch-action: manipulation;
+            user-select: none;
+            margin-bottom: 0;
+        }
+
+        .radio-group .radio-option:active {
+            transform: scale(0.98);
+        }
+
+        .radio-group .radio-option:hover {
+            border-color: var(--border-hover);
+            background: var(--surface-hover);
+        }
+
+        .radio-group .radio-option input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border-hover);
+            border-radius: 50%;
+            margin: 0;
+            padding: 0;
+            flex-shrink: 0;
+            transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+            background: #ffffff;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .radio-group .radio-option input[type="radio"]:checked {
+            border-color: var(--primary);
+            background: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-ring);
+        }
+
+        .radio-group .radio-option input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffffff;
+        }
+
+        .radio-group .radio-option input[type="radio"]:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .radio-group .radio-option.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.10);
+        }
+
+        .radio-group .radio-option.selected .radio-label {
+            color: var(--primary-deep);
+            font-weight: 600;
+        }
+
+        .radio-group .radio-option .radio-label {
+            font-weight: 500;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            line-height: 1.2;
+        }
+
+        /* ── OTHER INPUT (inline with radio) ── */
+        .radio-other-wrapper {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .radio-other-wrapper .radio-option {
+            flex-shrink: 0;
+            min-height: 44px;
+            font-size: 0.84rem;
+            padding: 8px 12px 8px 10px;
+            border-radius: 12px;
+            border: 1.5px solid var(--primary);
+            background: var(--primary-light);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 0;
+        }
+
+        .radio-other-wrapper input.form-control {
+            flex: 1;
+            min-width: 140px;
+            padding: 10px 14px;
+            font-size: 0.94rem;
+            min-height: 44px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--surface-subtle);
+        }
+
+        .radio-other-wrapper input.form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-ring);
+            outline: none;
+            background: #ffffff;
+        }
+
         /* ── CAMERA ── */
         .camera-section {
             text-align: center;
-            padding: 4px 0 2px;
+            padding: 2px 0 0;
         }
 
         .camera-section .camera-preview {
             position: relative;
             width: 100%;
-            max-width: 228px;
-            margin: 2px auto 12px;
+            max-width: 222px;
+            margin: 0 auto 12px;
             border-radius: 50%;
             overflow: hidden;
             background: radial-gradient(circle at 50% 40%, #171c2e 0%, #0b0e1a 100%);
@@ -417,28 +521,28 @@
             align-items: center;
             justify-content: center;
             border: 4px solid #cbd5e1;
-            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .camera-section .camera-preview.camera-active {
             border-color: #f59e0b;
-            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.26);
+            box-shadow: 0 10px 26px rgba(245, 158, 11, 0.26);
         }
 
         .camera-section .camera-preview.face-detected {
             border-color: #10b981;
-            box-shadow: 0 8px 26px rgba(16, 185, 129, 0.32);
+            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.32);
         }
 
         .camera-section .camera-preview.face-warning {
             border-color: #ef4444;
-            box-shadow: 0 8px 24px rgba(239, 68, 68, 0.26);
+            box-shadow: 0 10px 26px rgba(239, 68, 68, 0.26);
         }
 
         .camera-section .camera-preview.has-image {
             border-color: var(--primary);
-            box-shadow: 0 8px 26px rgba(67, 97, 238, 0.28);
+            box-shadow: 0 10px 28px rgba(37, 99, 235, 0.28);
         }
 
         .camera-section .camera-preview video {
@@ -470,92 +574,28 @@
         }
 
         .camera-section .camera-preview .placeholder-text {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.62);
+            font-size: 0.84rem;
             font-weight: 500;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             padding: 16px;
         }
 
-        .camera-section .camera-preview .placeholder-text .icon {
-            font-size: 2.4rem;
-            opacity: 0.6;
-        }
-
         .camera-section .camera-preview .placeholder-text .retry-btn {
-            margin-top: 8px;
+            margin-top: 6px;
             background: var(--primary);
-            color: white;
+            color: #ffffff;
             border: none;
-            padding: 8px 20px;
-            border-radius: 30px;
+            min-height: 40px;
+            padding: 8px 18px;
+            border-radius: 12px;
             font-weight: 600;
             font-size: 0.8rem;
             cursor: pointer;
             touch-action: manipulation;
-        }
-
-        .camera-actions {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .camera-actions .btn-cam {
-            min-width: 120px;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: transform 0.15s, box-shadow 0.2s;
-            touch-action: manipulation;
-            cursor: pointer;
-            flex: 1 1 auto;
-            max-width: 180px;
-        }
-
-        .camera-actions .btn-cam:active {
-            transform: scale(0.96);
-        }
-
-        .btn-capture {
-            background: linear-gradient(135deg, #4f6df5 0%, #3a56d4 100%);
-            color: #fff;
-            box-shadow: 0 6px 18px rgba(67, 97, 238, 0.32);
-        }
-
-        .btn-capture:hover {
-            background: linear-gradient(135deg, #4361ee 0%, #314bc4 100%);
-            box-shadow: 0 8px 22px rgba(67, 97, 238, 0.38);
-        }
-
-        .btn-capture:disabled {
-            opacity: 0.5;
-            transform: none;
-            pointer-events: none;
-        }
-
-        .btn-retake {
-            background: #f8fafc;
-            color: var(--text);
-            border: 1.5px solid #cbd5e1 !important;
-        }
-
-        .btn-retake:hover {
-            background: #eef2f7;
-        }
-
-        .btn-retake.hidden {
-            display: none;
         }
 
         .camera-status {
@@ -563,15 +603,13 @@
             align-items: center;
             justify-content: center;
             gap: 7px;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            color: var(--text-light);
-            margin: 0 auto 12px;
-            padding: 5px 13px;
-            border-radius: 20px;
-            background: #f1f5f9;
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+            color: var(--text-muted);
+            margin: 0 auto 14px;
+            padding: 4px 10px;
+            border-radius: 10px;
+            transition: color 0.2s ease, background-color 0.2s ease;
         }
 
         .camera-status::before {
@@ -592,44 +630,114 @@
             animation: statusPulse 1.4s ease-in-out infinite;
         }
 
-        /* ── SUBMIT ── */
-        .btn-submit {
-            width: 100%;
-            padding: 16px 20px;
+        .camera-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .camera-actions .btn-cam {
+            min-height: 46px;
+            padding: 11px 22px;
             border: none;
-            border-radius: 40px;
-            background: var(--primary);
-            color: #fff;
-            font-weight: 700;
-            font-size: 1.1rem;
-            letter-spacing: 0.3px;
-            transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+            border-radius: 14px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease;
             touch-action: manipulation;
             cursor: pointer;
-            box-shadow: 0 4px 16px rgba(67, 97, 238, 0.25);
+            flex: 1 1 auto;
+            max-width: 210px;
+            white-space: nowrap;
+        }
+
+        .camera-actions .btn-cam:active {
+            transform: scale(0.97);
+        }
+
+        .btn-capture {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.26);
+        }
+
+        .btn-capture:hover {
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.34);
+        }
+
+        .btn-capture:disabled {
+            opacity: 0.5;
+            transform: none;
+            pointer-events: none;
+        }
+
+        .btn-retake {
+            background: var(--surface-subtle);
+            color: var(--primary-deep);
+            border: 1.5px solid var(--border) !important;
+        }
+
+        .btn-retake:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-hover) !important;
+        }
+
+        .btn-retake.hidden,
+        .btn-capture.hidden {
+            display: none;
+        }
+
+        /* ── SUBMIT BUTTON ── */
+        .btn-submit {
+            width: 100%;
+            min-height: 54px;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.2px;
+            transition: transform 0.14s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            touch-action: manipulation;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            margin-top: 8px;
+            margin-top: 6px;
         }
 
         .btn-submit:active {
-            transform: scale(0.97);
+            transform: scale(0.98);
+        }
+
+        .btn-submit:focus-visible,
+        .btn-cam:focus-visible {
+            outline: 3px solid var(--primary-ring);
+            outline-offset: 2px;
         }
 
         .btn-submit:disabled {
-            opacity: 0.5;
+            opacity: 0.55;
             transform: none;
             pointer-events: none;
         }
 
         .btn-submit .spinner {
             display: none;
-            width: 22px;
-            height: 22px;
-            border: 2.5px solid rgba(255, 255, 255, 0.3);
-            border-top-color: #fff;
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(255, 255, 255, 0.35);
+            border-top-color: #ffffff;
             border-radius: 50%;
             animation: spin 0.7s linear infinite;
         }
@@ -638,33 +746,40 @@
             display: inline-block;
         }
 
-        .btn-submit.loading .btn-text {
+        .btn-submit.loading .btn-text,
+        .btn-submit.loading .btn-arrow {
             display: none;
         }
 
         @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+            to { transform: rotate(360deg); }
         }
 
-        /* ── OTHER ── */
-        .d-none-imp {
+        /* ── UTILITY & REDUCED MOTION ── */
+        .d-none-imp,
+        .hidden-radio-group {
             display: none !important;
         }
 
-        /* ── RESPONSIVE (MOBILE-FIRST) ── */
-        @media (max-width: 420px) {
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ── RESPONSIVE (NARROW PHONES ≤ 390px) ── */
+        @media (max-width: 390px) {
             .app-header {
                 padding: 9px 12px;
                 padding-top: calc(9px + var(--safe-top));
             }
-            .app-header .brand img {
+            .app-header .brand .logo-wrap {
                 height: 34px;
                 width: 34px;
             }
             .app-header .brand .welcome-label {
-                font-size: 0.66rem;
+                font-size: 0.64rem;
             }
             .app-header .brand .company-badge {
                 font-size: 0.82rem;
@@ -672,85 +787,38 @@
             }
             .app-header .time-badge {
                 font-size: 0.62rem;
-                padding: 3px 8px;
+                padding-left: 6px;
             }
             .app-content {
-                padding: 8px 12px 16px;
+                padding: 10px 12px 20px;
             }
             .form-card {
-                padding: 14px 12px;
+                padding: 18px 14px;
+                border-radius: 18px;
             }
-            input.form-control,
-            textarea.form-control {
-                padding: 12px 12px;
-                font-size: 1rem;
-                min-height: 48px;
-            }
-
-            .form-group.bordered-field {
-                padding: 10px 12px;
-            }
-
-            .radio-group .radio-option {
-                font-size: 0.8rem;
-                padding: 4px 8px 4px 5px;
-                gap: 4px;
-            }
-            .radio-group .radio-option input[type="radio"] {
-                width: 15px;
-                height: 15px;
-            }
-            .radio-group .radio-option .radio-label {
-                font-size: 0.8rem;
-            }
-
-            .radio-other-wrapper .radio-option {
-                font-size: 0.8rem;
-                padding: 4px 8px 4px 5px;
-            }
-            .radio-other-wrapper .radio-option input[type="radio"] {
-                width: 15px;
-                height: 15px;
-            }
-            .radio-other-wrapper .radio-option .radio-label {
-                font-size: 0.8rem;
-            }
-            .radio-other-wrapper input.form-control {
-                min-width: 80px;
-                font-size: 0.88rem;
-                padding: 6px 10px;
-                min-height: 36px;
-            }
-
-            .camera-actions .btn-cam {
-                min-width: 100px;
-                padding: 10px 16px;
-                font-size: 0.85rem;
-            }
-            .btn-submit {
-                padding: 14px 16px;
-                font-size: 1rem;
+            .camera-section .camera-preview {
+                max-width: 204px;
             }
         }
 
         /* ── SWEETALERT ── */
         .swal2-popup {
-            border-radius: 20px !important;
+            font-family: var(--font-body) !important;
+            border-radius: 22px !important;
             padding: 24px 20px 20px !important;
-            max-width: 90vw !important;
+            max-width: min(92vw, 400px) !important;
         }
         .swal2-title {
+            font-family: var(--font-display) !important;
             font-size: 1.2rem !important;
-        }
-        .swal2-content {
-            font-size: 0.95rem !important;
         }
         .swal2-confirm,
         .swal2-cancel {
-            border-radius: 40px !important;
-            padding: 12px 28px !important;
+            border-radius: 14px !important;
+            padding: 11px 24px !important;
             font-weight: 600 !important;
             min-width: 100px !important;
+            min-height: 44px !important;
         }
         .swal2-timer-progress-bar {
             height: 4px !important;
@@ -766,20 +834,17 @@
             background: var(--border);
             border-radius: 4px;
         }
-
-        .hidden-radio-group {
-            display: none !important;
-        }
     </style>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
 
-    <!-- ====== HEADER ====== -->
+    <!-- ====== COMPACT MOBILE HEADER ====== -->
     <header class="app-header">
         <div class="brand">
-            <img src="https://i.ibb.co/kqk8TvC/original-size.png" alt="Logo" />
+            <div class="logo-wrap">
+                <img src="https://i.ibb.co/kqk8TvC/original-size.png" alt="Capital Spindles Logo" referrerpolicy="no-referrer" />
+            </div>
             <div class="title">
                 <span class="welcome-label">Welcome to</span>
                 <span class="company-badge">
@@ -794,21 +859,26 @@
     <!-- ====== MAIN CONTENT ====== -->
     <main class="app-content">
 
+        <div class="page-intro">
+            <h1>Visitor Check-In</h1>
+            <p>Verify your photo and enter your visit details to register.</p>
+        </div>
+
         <!-- ====== CAMERA CARD ====== -->
         <section class="form-card" id="cameraCard">
-            <div class="card-title">
-                <span class="badge-dot"></span> Selfie Capture
-                <span style="font-weight:700;font-size:0.65rem;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:10px;margin-left:auto;letter-spacing:0.4px;">REQUIRED</span>
+            <div class="card-header-row">
+                <h2 class="card-title"><span class="card-step-num">01</span> Selfie Verification</h2>
+                <span class="card-meta">Required</span>
             </div>
             <div class="camera-section">
                 <div class="camera-preview" id="cameraPreview">
                     <video id="webcam" autoplay playsinline muted style="display:none;"></video>
                     <canvas id="faceOverlay" style="display:none;"></canvas>
-                    <img id="previewImage" src="" alt="Preview" style="display:none;" />
+                    <img id="previewImage" src="" alt="Visitor Selfie Preview" style="display:none;" />
                     <canvas id="canvas" style="display:none;"></canvas>
                     <div class="placeholder-text" id="placeholderText">
                         <span class="icon">
-                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                         </span>
                         <span>Starting camera…</span>
                     </div>
@@ -819,7 +889,7 @@
                 <div class="camera-actions">
                     <button class="btn-cam btn-capture" id="captureBtn" type="button">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                        <span>Capture</span>
+                        <span>Capture Selfie</span>
                     </button>
                     <button class="btn-cam btn-retake hidden" id="retakeBtn" type="button">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
@@ -831,37 +901,61 @@
 
         <!-- ====== FORM CARD ====== -->
         <section class="form-card">
-            <div class="card-title">
-                <span class="badge-dot"></span> Visitor Details
+            <div class="card-header-row">
+                <h2 class="card-title"><span class="card-step-num">02</span> Visitor Details</h2>
+                <span class="card-meta">* Mandatory</span>
             </div>
 
             <form id="userForm" novalidate>
 
                 <!-- Company -->
-                <div class="form-group bordered-field">
-                    <label>Company Name <span class="required-star">*</span></label>
-                    <input type="text" id="company" class="form-control" placeholder="e.g. ABC Pvt Ltd" autocomplete="off" required />
+                <div class="form-group">
+                    <label for="company">Company Name <span class="required-star">*</span></label>
+                    <div class="input-wrap">
+                        <span class="input-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+                        </span>
+                        <input type="text" id="company" class="form-control" placeholder="e.g. ABC Pvt Ltd" autocomplete="organization" required />
+                    </div>
                 </div>
 
                 <!-- Name -->
-                <div class="form-group bordered-field">
-                    <label>Full Name <span class="required-star">*</span></label>
-                    <input type="text" id="name" class="form-control" placeholder="Your full name" autocomplete="off" required />
+                <div class="form-group">
+                    <label for="name">Full Name <span class="required-star">*</span></label>
+                    <div class="input-wrap">
+                        <span class="input-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </span>
+                        <input type="text" id="name" class="form-control" placeholder="Your full name" autocomplete="name" required />
+                    </div>
                 </div>
 
                 <!-- Phone -->
-                <div class="form-group bordered-field">
-                    <label>Mobile Number <span class="required-star">*</span> <span class="hint">(WhatsApp)</span></label>
-                    <input type="tel" id="phone" class="form-control" placeholder="10-digit mobile number" autocomplete="off" required pattern="[0-9]{10}" />
+                <div class="form-group">
+                    <label for="phone">Mobile Number <span class="required-star">*</span> <span class="hint">WhatsApp</span></label>
+                    <div class="input-wrap">
+                        <span class="input-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                        </span>
+                        <input type="tel" id="phone" class="form-control" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel" required pattern="[0-9]{10}" />
+                    </div>
                 </div>
 
-                <div class="form-group bordered-field">
-                    <label>Alternate Number <span class="hint">(optional)</span></label>
-                    <input type="tel" id="altPhone" class="form-control" placeholder="Alternate contact" autocomplete="off" />
+                <!-- Alternate Phone -->
+                <div class="form-group">
+                    <label for="altPhone">Alternate Number <span class="hint">Optional</span></label>
+                    <div class="input-wrap">
+                        <span class="input-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </span>
+                        <input type="tel" id="altPhone" class="form-control" placeholder="Alternate contact number" inputmode="numeric" autocomplete="off" />
+                    </div>
                 </div>
+
+                <div class="form-section-divider"></div>
 
                 <!-- Purpose → RADIO -->
-                <div class="form-group bordered-field">
+                <div class="form-group">
                     <label>Purpose of Visit <span class="required-star">*</span></label>
                     <div class="radio-group" id="purposeRadioGroup">
                         <!-- populated dynamically -->
@@ -869,7 +963,7 @@
                 </div>
 
                 <!-- Interview Post → RADIO (conditional) -->
-                <div class="form-group bordered-field" id="interviewDiv" style="display:none;">
+                <div class="form-group" id="interviewDiv" style="display:none;">
                     <label>Interview Post <span class="required-star">*</span></label>
                     <div class="radio-group" id="interviewPostRadioGroup">
                         <!-- populated dynamically -->
@@ -877,8 +971,8 @@
                 </div>
 
                 <!-- Whom to Meet → RADIO -->
-                <div class="form-group bordered-field">
-                    <label>Whom to Meet? <span class="required-star">*</span></label>
+                <div class="form-group">
+                    <label>Whom to Meet <span class="required-star">*</span></label>
                     <div class="radio-group" id="whomRadioGroup">
                         <label class="radio-option" data-value="Yogesh Sir">
                             <input type="radio" name="whom" value="Yogesh Sir" />
@@ -895,25 +989,33 @@
                     </div>
                     <!-- Other Whom to Meet (inline) -->
                     <div class="radio-other-wrapper" id="otherWhomWrapper" style="display:none;">
-                        <label class="radio-option" style="border-color:var(--primary);background:var(--primary-light);">
-                            <input type="radio" name="whom" value="Other" checked disabled style="opacity:0.5;" />
-                            <span class="radio-label" style="color:var(--primary);">Other</span>
+                        <label class="radio-option">
+                            <input type="radio" name="whom" value="Other" checked disabled style="opacity:0.6;" />
+                            <span class="radio-label" style="color:var(--primary-deep);font-weight:600;">Other</span>
                         </label>
                         <input type="text" id="otherWhomToMeet" class="form-control" placeholder="Enter person's name" autocomplete="off" />
                     </div>
                 </div>
 
+                <div class="form-section-divider"></div>
+
                 <!-- Address -->
-                <div class="form-group bordered-field">
-                    <label>Full Address <span class="required-star">*</span></label>
-                    <textarea id="address" class="form-control" placeholder="Your complete address" required></textarea>
+                <div class="form-group">
+                    <label for="address">Full Address <span class="required-star">*</span></label>
+                    <div class="input-wrap textarea-wrap">
+                        <span class="input-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </span>
+                        <textarea id="address" class="form-control" placeholder="House/street, city & pin code" required></textarea>
+                    </div>
                 </div>
 
                 <!-- ====== SUBMIT ====== -->
-                <div class="form-group" style="margin-top:8px;">
+                <div class="form-group" style="margin-top:20px;">
                     <button class="btn-submit" id="submitBTN" type="button">
                         <span class="spinner"></span>
-                        <span class="btn-text">Submit</span>
+                        <span class="btn-text">Submit Registration</span>
+                        <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                     </button>
                 </div>
 
@@ -996,28 +1098,23 @@
             if (state === 'detected') {
                 previewContainer.classList.add('face-detected');
                 cameraStatus.style.color = '#047857';
-                cameraStatus.style.backgroundColor = '#ecfdf5';
-                cameraStatus.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+                cameraStatus.style.backgroundColor = 'rgba(16, 185, 129, 0.08)';
             } else if (state === 'warning') {
                 previewContainer.classList.add('face-warning');
                 cameraStatus.classList.add('is-pulsing');
                 cameraStatus.style.color = '#b91c1c';
-                cameraStatus.style.backgroundColor = '#fef2f2';
-                cameraStatus.style.borderColor = 'rgba(239, 68, 68, 0.30)';
+                cameraStatus.style.backgroundColor = 'rgba(239, 68, 68, 0.08)';
             } else if (state === 'searching') {
                 previewContainer.classList.add('camera-active');
                 cameraStatus.classList.add('is-pulsing');
                 cameraStatus.style.color = '#b45309';
-                cameraStatus.style.backgroundColor = '#fffbeb';
-                cameraStatus.style.borderColor = 'rgba(245, 158, 11, 0.35)';
+                cameraStatus.style.backgroundColor = 'rgba(245, 158, 11, 0.09)';
             } else if (state === 'captured') {
                 cameraStatus.style.color = '#1d4ed8';
-                cameraStatus.style.backgroundColor = '#eff6ff';
-                cameraStatus.style.borderColor = 'rgba(67, 97, 238, 0.30)';
+                cameraStatus.style.backgroundColor = 'rgba(37, 99, 235, 0.08)';
             } else {
-                cameraStatus.style.color = 'var(--text-light)';
-                cameraStatus.style.backgroundColor = '#f1f5f9';
-                cameraStatus.style.borderColor = 'rgba(148, 163, 184, 0.25)';
+                cameraStatus.style.color = 'var(--text-muted)';
+                cameraStatus.style.backgroundColor = 'transparent';
             }
         }
 
@@ -1363,7 +1460,7 @@
                     showCancelButton: true,
                     confirmButtonText: 'Reposition',
                     cancelButtonText: 'Capture Anyway',
-                    confirmButtonColor: '#4361ee'
+                    confirmButtonColor: '#2563eb'
                 }).then(function(result) {
                     if (result.dismiss === Swal.DismissReason.cancel) {
                         performCapture();
@@ -1607,7 +1704,7 @@
                 .then(function(response) {
                     submitBtn.disabled = false;
                     submitBtn.classList.remove('loading');
-                    submitBtn.querySelector('.btn-text').textContent = '✓ Submit Entry';
+                    submitBtn.querySelector('.btn-text').textContent = 'Submit Registration';
                     Swal.close();
 
                     if (response.status === 'success') {
@@ -1623,16 +1720,16 @@
                             title: '<span style="color:#10b981;font-weight:700;font-size:1.15rem;">Registration Complete</span>',
                             html: `
                                 <div style="text-align:center;padding-top:4px;">
-                                    <div style="font-size:1.12rem;color:#1a1a2e;margin-bottom:12px;line-height:1.45;">
-                                        Welcome🙏 <strong style="color:#4361ee;">${safeName} जी!</strong>
+                                    <div style="font-size:1.12rem;color:#0f172a;margin-bottom:12px;line-height:1.45;">
+                                        Welcome🙏 <strong style="color:#2563eb;">${safeName} जी!</strong>
                                     </div>
-                                    <div style="background:linear-gradient(135deg,#eef2ff 0%,#fff5f5 100%);border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;font-size:0.98rem;font-weight:700;color:#1e293b;line-height:1.5;">
+                                    <div style="background:linear-gradient(135deg,#eff6ff 0%,#fff5f5 100%);border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;font-size:0.98rem;font-weight:700;color:#1e293b;line-height:1.5;">
                                         <span style="color:#1e3a8a;">Capital</span> <span style="color:#dc2626;">Spindles</span> में आपका हार्दिक स्वागत है!
                                     </div>
                                 </div>
                             `,
                             confirmButtonText: 'OK',
-                            confirmButtonColor: '#4361ee',
+                            confirmButtonColor: '#2563eb',
                             timer: 4500,
                             timerProgressBar: true
                         });
@@ -1659,7 +1756,7 @@
                 .catch(function(error) {
                     submitBtn.disabled = false;
                     submitBtn.classList.remove('loading');
-                    submitBtn.querySelector('.btn-text').textContent = '✓ Submit Entry';
+                    submitBtn.querySelector('.btn-text').textContent = 'Submit Registration';
                     Swal.close();
                     Swal.fire('Error', 'Submission failed: ' + (error.message || error), 'error');
                 });
