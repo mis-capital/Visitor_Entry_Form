@@ -1,0 +1,5 @@
+{
+  "name": "Capital Spindles – Visitor Entry Form",
+  "description": "Visitor Registration and Selfie Capture web application for Capital Spindles.",
+  "requestFramePermissions": ["camera"]
+}

@@ -33,88 +33,126 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            background: #e6ebf5;
+        }
+
         body {
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
             background: var(--bg);
             color: var(--text);
-            margin: 0;
+            margin: 0 auto;
+            max-width: 480px;
             padding: 0;
-            padding-top: calc(64px + var(--safe-top));
+            padding-top: calc(70px + var(--safe-top));
             padding-bottom: calc(20px + var(--safe-bottom));
             min-height: 100vh;
             min-height: 100dvh;
             overflow-x: hidden;
+            overscroll-behavior-y: contain;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            box-shadow: 0 0 32px rgba(15, 23, 42, 0.08);
         }
 
         /* ── HEADER ── */
         .app-header {
             position: fixed;
             top: 0;
-            left: 0;
-            right: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
             z-index: 1050;
-            background: var(--primary);
+            background: linear-gradient(135deg, #3b55e6 0%, #4361ee 100%);
             color: #fff;
-            padding: 12px 16px;
-            padding-top: calc(12px + var(--safe-top));
+            padding: 10px 14px;
+            padding-top: calc(10px + var(--safe-top));
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             box-shadow: 0 2px 12px rgba(67, 97, 238, 0.25);
             height: auto;
             min-height: 64px;
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
         }
 
         .app-header .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
+            min-width: 0;
         }
 
         .app-header .brand img {
-            height: 36px;
-            width: auto;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.15);
+            height: 38px;
+            width: 38px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #ffffff;
             padding: 2px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
         }
 
         .app-header .brand .title {
-            font-weight: 700;
-            font-size: 1.05rem;
-            letter-spacing: -0.3px;
-            line-height: 1.2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .app-header .brand .welcome-label {
+            font-weight: 600;
+            font-size: 0.72rem;
+            letter-spacing: 0.2px;
+            color: rgba(255, 255, 255, 0.94);
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .app-header .brand .company-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            background: #ffffff;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: -0.2px;
+            line-height: 1.25;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
         }
 
         .capital-text {
-            color: #351c75;
+            color: #1e3a8a;
         }
         .spindles-text {
-            color: red;
+            color: #dc2626;
         }
 
         .app-header .time-badge {
-            background: rgba(255, 255, 255, 0.18);
-            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.20);
+            color: #ffffff;
+            padding: 4px 10px;
             border-radius: 20px;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 600;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
             white-space: nowrap;
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.25);
         }
 
         /* ── MAIN ── */
         .app-content {
+            width: 100%;
             max-width: 480px;
             margin: 0 auto;
-            padding: 12px 16px 20px;
+            padding: 10px 14px 20px;
         }
 
         /* ── CARDS ── */
@@ -368,22 +406,38 @@
         .camera-section .camera-preview {
             position: relative;
             width: 100%;
-            max-width: 320px;
-            margin: 0 auto 12px;
-            border-radius: 16px;
+            max-width: 240px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
             overflow: hidden;
             background: #0b0e1a;
-            aspect-ratio: 4/3;
+            aspect-ratio: 1 / 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px dashed var(--border);
-            transition: border-color 0.3s;
+            border: 3.5px solid #cbd5e1;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.08), 0 8px 24px rgba(15, 23, 42, 0.10);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .camera-section .camera-preview.camera-active {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.16), 0 8px 24px rgba(15, 23, 42, 0.12);
+        }
+
+        .camera-section .camera-preview.face-detected {
+            border-color: #10b981;
+            box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.22), 0 8px 24px rgba(16, 185, 129, 0.18);
+        }
+
+        .camera-section .camera-preview.face-warning {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.18), 0 8px 24px rgba(15, 23, 42, 0.12);
         }
 
         .camera-section .camera-preview.has-image {
             border-color: var(--primary);
-            border-style: solid;
+            box-shadow: 0 0 0 5px rgba(67, 97, 238, 0.20), 0 8px 24px rgba(67, 97, 238, 0.16);
         }
 
         .camera-section .camera-preview video,
@@ -391,7 +445,18 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            border-radius: 50%;
             display: block;
+        }
+
+        .camera-section .camera-preview #faceOverlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 2;
         }
 
         .camera-section .camera-preview .placeholder-text {
@@ -483,9 +548,15 @@
         }
 
         .camera-status {
-            font-size: 0.75rem;
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
             color: var(--text-light);
-            margin-top: 8px;
+            margin-top: 10px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #f1f5f9;
+            transition: color 0.2s, background-color 0.2s;
         }
 
         /* ── SUBMIT ── */
@@ -549,14 +620,26 @@
             display: none !important;
         }
 
-        /* ── RESPONSIVE ── */
+        /* ── RESPONSIVE (MOBILE-FIRST) ── */
         @media (max-width: 420px) {
-            .app-header .brand .title {
-                font-size: 0.9rem;
+            .app-header {
+                padding: 9px 12px;
+                padding-top: calc(9px + var(--safe-top));
+            }
+            .app-header .brand img {
+                height: 34px;
+                width: 34px;
+            }
+            .app-header .brand .welcome-label {
+                font-size: 0.66rem;
+            }
+            .app-header .brand .company-badge {
+                font-size: 0.82rem;
+                padding: 2px 7px;
             }
             .app-header .time-badge {
-                font-size: 0.6rem;
-                padding: 2px 10px;
+                font-size: 0.62rem;
+                padding: 3px 8px;
             }
             .app-content {
                 padding: 8px 12px 16px;
@@ -567,7 +650,7 @@
             input.form-control,
             textarea.form-control {
                 padding: 12px 12px;
-                font-size: 0.95rem;
+                font-size: 1rem;
                 min-height: 48px;
             }
 
@@ -601,7 +684,7 @@
             }
             .radio-other-wrapper input.form-control {
                 min-width: 80px;
-                font-size: 0.83rem;
+                font-size: 0.88rem;
                 padding: 6px 10px;
                 min-height: 36px;
             }
@@ -614,18 +697,6 @@
             .btn-submit {
                 padding: 14px 16px;
                 font-size: 1rem;
-            }
-        }
-
-        @media (min-width: 600px) {
-            body {
-                padding-top: calc(72px + var(--safe-top));
-            }
-            .app-content {
-                max-width: 520px;
-            }
-            .app-header .brand .title {
-                font-size: 1.2rem;
             }
         }
 
@@ -677,7 +748,11 @@
         <div class="brand">
             <img src="https://i.ibb.co/kqk8TvC/original-size.png" alt="Logo" />
             <div class="title">
-                Welcome to <span class="capital-text">Capital</span> <span class="spindles-text">Spindles</span>
+                <span class="welcome-label">Welcome to</span>
+                <span class="company-badge">
+                    <span class="capital-text">Capital</span>
+                    <span class="spindles-text">Spindles</span>
+                </span>
             </div>
         </div>
         <div class="time-badge" id="currentDateTime">--:--</div>
@@ -695,6 +770,7 @@
             <div class="camera-section">
                 <div class="camera-preview" id="cameraPreview">
                     <video id="webcam" autoplay playsinline muted style="display:none;"></video>
+                    <canvas id="faceOverlay" style="display:none;"></canvas>
                     <img id="previewImage" src="" alt="Preview" style="display:none;" />
                     <canvas id="canvas" style="display:none;"></canvas>
                     <div class="placeholder-text" id="placeholderText">
@@ -833,6 +909,7 @@
 
         // ─── DOM refs ───────────────────────────────────────────────
         const video = document.getElementById('webcam');
+        const faceOverlay = document.getElementById('faceOverlay');
         const canvas = document.getElementById('canvas');
         const previewImg = document.getElementById('previewImage');
         const placeholder = document.getElementById('placeholderText');
@@ -860,16 +937,253 @@
         let imageDataUrl = null;
         let isCameraReady = false;
 
+        // Face Detector state
+        let faceDetector = null;
+        let faceDetectorType = null; // 'mediapipe' | 'native' | null
+        let faceDetectorLoading = false;
+        let faceDetectionRaf = null;
+        let lastVideoTime = -1;
+        let lastDetectRun = 0;
+        let isFaceValid = false;
+        let lastFaceCount = 0;
+
+        function setCameraStatus(text, state) {
+            cameraStatus.textContent = text;
+            previewContainer.classList.remove('camera-active', 'face-detected', 'face-warning');
+            if (state === 'detected') {
+                previewContainer.classList.add('face-detected');
+                cameraStatus.style.color = '#047857';
+                cameraStatus.style.backgroundColor = '#ecfdf5';
+            } else if (state === 'warning') {
+                previewContainer.classList.add('face-warning');
+                cameraStatus.style.color = '#b91c1c';
+                cameraStatus.style.backgroundColor = '#fef2f2';
+            } else if (state === 'searching') {
+                previewContainer.classList.add('camera-active');
+                cameraStatus.style.color = '#b45309';
+                cameraStatus.style.backgroundColor = '#fffbeb';
+            } else if (state === 'captured') {
+                cameraStatus.style.color = '#1d4ed8';
+                cameraStatus.style.backgroundColor = '#eff6ff';
+            } else {
+                cameraStatus.style.color = 'var(--text-light)';
+                cameraStatus.style.backgroundColor = '#f1f5f9';
+            }
+        }
+
+        async function initFaceDetector() {
+            if (faceDetector || faceDetectorLoading) return;
+            faceDetectorLoading = true;
+            try {
+                const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');
+                const { FaceDetector, FilesetResolver } = vision;
+                const filesetResolver = await FilesetResolver.forVisionTasks(
+                    'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+                );
+                const modelUrl = 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite';
+                try {
+                    faceDetector = await FaceDetector.createFromOptions(filesetResolver, {
+                        baseOptions: { modelAssetPath: modelUrl, delegate: 'GPU' },
+                        runningMode: 'VIDEO',
+                        minDetectionConfidence: 0.55
+                    });
+                } catch (gpuErr) {
+                    faceDetector = await FaceDetector.createFromOptions(filesetResolver, {
+                        baseOptions: { modelAssetPath: modelUrl, delegate: 'CPU' },
+                        runningMode: 'VIDEO',
+                        minDetectionConfidence: 0.55
+                    });
+                }
+                faceDetectorType = 'mediapipe';
+            } catch (err) {
+                if ('FaceDetector' in window) {
+                    try {
+                        faceDetector = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 3 });
+                        faceDetectorType = 'native';
+                    } catch (nativeErr) {
+                        console.warn('FaceDetector unavailable:', nativeErr);
+                    }
+                } else {
+                    console.warn('FaceDetector unavailable:', err);
+                }
+            } finally {
+                faceDetectorLoading = false;
+            }
+        }
+
+        function stopFaceDetectionLoop() {
+            if (faceDetectionRaf) {
+                cancelAnimationFrame(faceDetectionRaf);
+                faceDetectionRaf = null;
+            }
+            const octx = faceOverlay.getContext('2d');
+            if (octx) {
+                octx.clearRect(0, 0, faceOverlay.width, faceOverlay.height);
+            }
+            faceOverlay.style.display = 'none';
+        }
+
+        function drawCornerBrackets(ctx, x, y, w, h) {
+            const len = Math.max(12, Math.min(w, h) * 0.22);
+            ctx.save();
+            // Subtle gray square outline
+            ctx.strokeStyle = 'rgba(203, 213, 225, 0.38)';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x, y, w, h);
+
+            // Standard gray CV corner brackets
+            ctx.strokeStyle = 'rgba(209, 213, 219, 0.92)';
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+
+            // Top-left
+            ctx.beginPath();
+            ctx.moveTo(x, y + len);
+            ctx.lineTo(x, y);
+            ctx.lineTo(x + len, y);
+            // Top-right
+            ctx.moveTo(x + w - len, y);
+            ctx.lineTo(x + w, y);
+            ctx.lineTo(x + w, y + len);
+            // Bottom-right
+            ctx.moveTo(x + w, y + h - len);
+            ctx.lineTo(x + w, y + h);
+            ctx.lineTo(x + w - len, y + h);
+            // Bottom-left
+            ctx.moveTo(x + len, y + h);
+            ctx.lineTo(x, y + h);
+            ctx.lineTo(x, y + h - len);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawFaceOverlay(boxes) {
+            const size = previewContainer.clientWidth || 240;
+            if (faceOverlay.width !== size || faceOverlay.height !== size) {
+                faceOverlay.width = size;
+                faceOverlay.height = size;
+            }
+            const octx = faceOverlay.getContext('2d');
+            octx.clearRect(0, 0, size, size);
+
+            const vw = video.videoWidth || 640;
+            const vh = video.videoHeight || 480;
+            const scale = Math.max(size / vw, size / vh);
+            const offsetX = (size - vw * scale) / 2;
+            const offsetY = (size - vh * scale) / 2;
+
+            // Subtle gray inner guide ring when searching
+            if (boxes.length === 0) {
+                octx.save();
+                octx.strokeStyle = 'rgba(203, 213, 225, 0.45)';
+                octx.lineWidth = 1.5;
+                octx.beginPath();
+                octx.arc(size / 2, size / 2, size * 0.36, 0, Math.PI * 2);
+                octx.stroke();
+                octx.restore();
+                return;
+            }
+
+            boxes.forEach(function(b) {
+                const bx = b.originX * scale + offsetX;
+                const by = b.originY * scale + offsetY;
+                const bw = b.width * scale;
+                const bh = b.height * scale;
+                drawCornerBrackets(octx, bx, by, bw, bh);
+            });
+        }
+
+        async function runFaceDetectionFrame(now) {
+            if (!isCameraReady || !stream || video.style.display === 'none') {
+                return;
+            }
+
+            if (faceDetector && video.readyState >= 2 && video.videoWidth > 0) {
+                if (now - lastDetectRun >= 90 && video.currentTime !== lastVideoTime) {
+                    lastDetectRun = now;
+                    lastVideoTime = video.currentTime;
+                    try {
+                        let boxes = [];
+                        if (faceDetectorType === 'mediapipe') {
+                            const result = faceDetector.detectForVideo(video, performance.now());
+                            boxes = (result.detections || [])
+                                .filter(d => d.boundingBox)
+                                .map(d => d.boundingBox);
+                        } else if (faceDetectorType === 'native') {
+                            const faces = await faceDetector.detect(video);
+                            boxes = faces.map(f => ({
+                                originX: f.boundingBox.x,
+                                originY: f.boundingBox.y,
+                                width: f.boundingBox.width,
+                                height: f.boundingBox.height
+                            }));
+                        }
+
+                        lastFaceCount = boxes.length;
+                        const vw = video.videoWidth;
+                        const vh = video.videoHeight;
+                        const minDim = Math.min(vw, vh);
+
+                        if (boxes.length === 0) {
+                            isFaceValid = false;
+                            setCameraStatus('🔍 Position your face inside the circle', 'warning');
+                            drawFaceOverlay([]);
+                        } else if (boxes.length > 1) {
+                            isFaceValid = false;
+                            setCameraStatus('⚠️ Multiple faces detected — only 1 person', 'warning');
+                            drawFaceOverlay(boxes, 'warning');
+                        } else {
+                            const b = boxes[0];
+                            const cx = b.originX + b.width / 2;
+                            const cy = b.originY + b.height / 2;
+                            const dist = Math.hypot(cx - vw / 2, cy - vh / 2) / (minDim / 2);
+                            const relSize = b.width / minDim;
+
+                            if (relSize < 0.22) {
+                                isFaceValid = false;
+                                setCameraStatus('🔎 Move closer to the camera', 'searching');
+                                drawFaceOverlay(boxes, 'searching');
+                            } else if (dist > 0.45) {
+                                isFaceValid = false;
+                                setCameraStatus('↔️ Center your face in the circle', 'searching');
+                                drawFaceOverlay(boxes, 'searching');
+                            } else {
+                                isFaceValid = true;
+                                setCameraStatus('✅ Face detected — tap Capture', 'detected');
+                                drawFaceOverlay(boxes, 'detected');
+                            }
+                        }
+                    } catch (detectErr) {
+                        console.warn('Face detection frame error:', detectErr);
+                    }
+                }
+            } else if (!faceDetectorLoading && !faceDetector) {
+                isFaceValid = true;
+                setCameraStatus('📷 Camera ready — tap Capture', 'idle');
+            }
+
+            faceDetectionRaf = requestAnimationFrame(runFaceDetectionFrame);
+        }
+
+        function startFaceDetectionLoop() {
+            stopFaceDetectionLoop();
+            lastVideoTime = -1;
+            lastDetectRun = 0;
+            isFaceValid = false;
+            lastFaceCount = 0;
+            faceOverlay.style.display = 'block';
+            initFaceDetector();
+            faceDetectionRaf = requestAnimationFrame(runFaceDetectionFrame);
+        }
+
         // ─── DateTime ──────────────────────────────────────────────
         function updateDateTime() {
             const now = new Date();
             const opts = {
-                weekday: 'short',
                 day: 'numeric',
                 month: 'short',
                 hour: '2-digit',
                 minute: '2-digit',
-                second: '2-digit',
                 hour12: true
             };
             document.getElementById('currentDateTime').textContent = now.toLocaleString('en-IN', opts);
@@ -880,6 +1194,7 @@
         // ─── Webcam ─────────────────────────────────────────────────
         async function startWebcam() {
             try {
+                stopFaceDetectionLoop();
                 if (stream) {
                     stream.getTracks().forEach(t => t.stop());
                 }
@@ -902,12 +1217,12 @@
                 captureBtn.disabled = false;
                 captureBtn.classList.remove('hidden');
                 retakeBtn.classList.add('hidden');
-                cameraStatus.textContent = '📷 Camera ready — tap Capture';
-                cameraStatus.style.color = 'var(--text-light)';
+                setCameraStatus('🔍 Starting face detector…', 'searching');
+                startFaceDetectionLoop();
             } catch (err) {
                 console.error('Camera error:', err);
-                cameraStatus.textContent = '⚠️ Camera unavailable. Please allow camera access.';
-                cameraStatus.style.color = '#e74c3c';
+                stopFaceDetectionLoop();
+                setCameraStatus('⚠️ Camera unavailable. Please allow camera access.', 'warning');
                 isCameraReady = false;
                 captureBtn.disabled = true;
                 video.style.display = 'none';
@@ -925,13 +1240,7 @@
             }
         }
 
-        // ─── Capture ─────────────────────────────────────────────────
-        captureBtn.addEventListener('click', function() {
-            if (!isCameraReady || !stream) {
-                Swal.fire('Camera Not Ready', 'Please wait for the camera to load.', 'warning');
-                return;
-            }
-
+        function performCapture() {
             const vw = video.videoWidth || 640;
             const vh = video.videoHeight || 480;
             canvas.width = vw;
@@ -940,10 +1249,12 @@
             ctx.drawImage(video, 0, 0, vw, vh);
             imageDataUrl = canvas.toDataURL('image/jpeg', 0.92);
 
+            stopFaceDetectionLoop();
             previewImg.src = imageDataUrl;
             previewImg.style.display = 'block';
             video.style.display = 'none';
             placeholder.style.display = 'none';
+            previewContainer.classList.remove('camera-active', 'face-detected', 'face-warning');
             previewContainer.classList.add('has-image');
 
             if (stream) {
@@ -954,8 +1265,36 @@
 
             captureBtn.classList.add('hidden');
             retakeBtn.classList.remove('hidden');
-            cameraStatus.textContent = '✅ Selfie captured';
-            cameraStatus.style.color = '#2ecc71';
+            setCameraStatus('✅ Selfie captured', 'captured');
+        }
+
+        // ─── Capture ─────────────────────────────────────────────────
+        captureBtn.addEventListener('click', function() {
+            if (!isCameraReady || !stream) {
+                Swal.fire('Camera Not Ready', 'Please wait for the camera to load.', 'warning');
+                return;
+            }
+
+            if (faceDetector && !isFaceValid) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: lastFaceCount > 1 ? 'Multiple Faces Detected' : 'Face Not Detected',
+                    text: lastFaceCount > 1
+                        ? 'Please make sure only one visitor is inside the frame.'
+                        : 'Please position your face clearly inside the circle before capturing.',
+                    showCancelButton: true,
+                    confirmButtonText: 'Reposition',
+                    cancelButtonText: 'Capture Anyway',
+                    confirmButtonColor: '#4361ee'
+                }).then(function(result) {
+                    if (result.dismiss === Swal.DismissReason.cancel) {
+                        performCapture();
+                    }
+                });
+                return;
+            }
+
+            performCapture();
         });
 
         // ─── Retake ──────────────────────────────────────────────────
@@ -965,8 +1304,7 @@
             previewContainer.classList.remove('has-image');
             retakeBtn.classList.add('hidden');
             captureBtn.classList.remove('hidden');
-            cameraStatus.textContent = '📷 Restarting camera...';
-            cameraStatus.style.color = 'var(--text-light)';
+            setCameraStatus('📷 Restarting camera...', 'idle');
             startWebcam();
         });
 
@@ -1195,13 +1533,29 @@
                     Swal.close();
 
                     if (response.status === 'success') {
+                        const safeName = String(data.name || '')
+                            .replace(/&/g, '&amp;')
+                            .replace(/</g, '&lt;')
+                            .replace(/>/g, '&gt;')
+                            .replace(/"/g, '&quot;')
+                            .replace(/'/g, '&#39;');
+
                         Swal.fire({
                             icon: 'success',
-                            title: 'Submitted!',
-                            text: 'Your entry has been saved successfully.',
+                            title: '<span style="color:#10b981;font-weight:700;font-size:1.15rem;">Registration Complete</span>',
+                            html: `
+                                <div style="text-align:center;padding-top:4px;">
+                                    <div style="font-size:1.12rem;color:#1a1a2e;margin-bottom:12px;line-height:1.45;">
+                                        Welcome🙏 <strong style="color:#4361ee;">${safeName} जी!</strong>
+                                    </div>
+                                    <div style="background:linear-gradient(135deg,#eef2ff 0%,#fff5f5 100%);border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;font-size:0.98rem;font-weight:700;color:#1e293b;line-height:1.5;">
+                                        <span style="color:#1e3a8a;">Capital</span> <span style="color:#dc2626;">Spindles</span> में आपका हार्दिक स्वागत है!
+                                    </div>
+                                </div>
+                            `,
                             confirmButtonText: 'OK',
                             confirmButtonColor: '#4361ee',
-                            timer: 3000,
+                            timer: 4500,
                             timerProgressBar: true
                         });
                         document.getElementById('userForm').reset();
