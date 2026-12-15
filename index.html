@@ -144,6 +144,7 @@
             letter-spacing: 0.2px;
             white-space: nowrap;
             flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
             border: 1px solid rgba(255, 255, 255, 0.25);
         }
 
@@ -400,47 +401,55 @@
         /* ── CAMERA ── */
         .camera-section {
             text-align: center;
-            padding: 6px 0 2px;
+            padding: 4px 0 2px;
         }
 
         .camera-section .camera-preview {
             position: relative;
             width: 100%;
-            max-width: 240px;
-            margin: 0 auto 14px;
+            max-width: 228px;
+            margin: 2px auto 12px;
             border-radius: 50%;
             overflow: hidden;
-            background: #0b0e1a;
+            background: radial-gradient(circle at 50% 40%, #171c2e 0%, #0b0e1a 100%);
             aspect-ratio: 1 / 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 3.5px solid #cbd5e1;
-            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.08), 0 8px 24px rgba(15, 23, 42, 0.10);
+            border: 4px solid #cbd5e1;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .camera-section .camera-preview.camera-active {
             border-color: #f59e0b;
-            box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.16), 0 8px 24px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.26);
         }
 
         .camera-section .camera-preview.face-detected {
             border-color: #10b981;
-            box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.22), 0 8px 24px rgba(16, 185, 129, 0.18);
+            box-shadow: 0 8px 26px rgba(16, 185, 129, 0.32);
         }
 
         .camera-section .camera-preview.face-warning {
             border-color: #ef4444;
-            box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.18), 0 8px 24px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 8px 24px rgba(239, 68, 68, 0.26);
         }
 
         .camera-section .camera-preview.has-image {
             border-color: var(--primary);
-            box-shadow: 0 0 0 5px rgba(67, 97, 238, 0.20), 0 8px 24px rgba(67, 97, 238, 0.16);
+            box-shadow: 0 8px 26px rgba(67, 97, 238, 0.28);
         }
 
-        .camera-section .camera-preview video,
+        .camera-section .camera-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+            transform: scaleX(-1);
+        }
+
         .camera-section .camera-preview img {
             width: 100%;
             height: 100%;
@@ -457,6 +466,7 @@
             pointer-events: none;
             border-radius: 50%;
             z-index: 2;
+            transform: scaleX(-1);
         }
 
         .camera-section .camera-preview .placeholder-text {
@@ -518,14 +528,14 @@
         }
 
         .btn-capture {
-            background: var(--primary);
+            background: linear-gradient(135deg, #4f6df5 0%, #3a56d4 100%);
             color: #fff;
-            box-shadow: 0 4px 14px rgba(67, 97, 238, 0.3);
+            box-shadow: 0 6px 18px rgba(67, 97, 238, 0.32);
         }
 
         .btn-capture:hover {
-            background: var(--primary-dark);
-            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.35);
+            background: linear-gradient(135deg, #4361ee 0%, #314bc4 100%);
+            box-shadow: 0 8px 22px rgba(67, 97, 238, 0.38);
         }
 
         .btn-capture:disabled {
@@ -535,12 +545,13 @@
         }
 
         .btn-retake {
-            background: #eef1f5;
+            background: #f8fafc;
             color: var(--text);
+            border: 1.5px solid #cbd5e1 !important;
         }
 
         .btn-retake:hover {
-            background: #e2e6ee;
+            background: #eef2f7;
         }
 
         .btn-retake.hidden {
@@ -548,15 +559,37 @@
         }
 
         .camera-status {
-            display: inline-block;
-            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-size: 0.76rem;
             font-weight: 600;
             color: var(--text-light);
-            margin-top: 10px;
-            padding: 4px 12px;
+            margin: 0 auto 12px;
+            padding: 5px 13px;
             border-radius: 20px;
             background: #f1f5f9;
-            transition: color 0.2s, background-color 0.2s;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+        }
+
+        .camera-status::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            flex-shrink: 0;
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        .camera-status.is-pulsing::before {
+            animation: statusPulse 1.4s ease-in-out infinite;
         }
 
         /* ── SUBMIT ── */
@@ -765,7 +798,7 @@
         <section class="form-card" id="cameraCard">
             <div class="card-title">
                 <span class="badge-dot"></span> Selfie Capture
-                <span style="font-weight:400;font-size:0.7rem;color:var(--text-light);margin-left:auto;">required</span>
+                <span style="font-weight:700;font-size:0.65rem;color:#64748b;background:#f1f5f9;padding:2px 8px;border-radius:10px;margin-left:auto;letter-spacing:0.4px;">REQUIRED</span>
             </div>
             <div class="camera-section">
                 <div class="camera-preview" id="cameraPreview">
@@ -774,16 +807,25 @@
                     <img id="previewImage" src="" alt="Preview" style="display:none;" />
                     <canvas id="canvas" style="display:none;"></canvas>
                     <div class="placeholder-text" id="placeholderText">
-                        <span class="icon">📸</span>
-                        <span>Tap "Capture" to take a selfie</span>
+                        <span class="icon">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        </span>
+                        <span>Starting camera…</span>
                     </div>
                 </div>
 
+                <div class="camera-status is-pulsing" id="cameraStatus">Camera ready</div>
+
                 <div class="camera-actions">
-                    <button class="btn-cam btn-capture" id="captureBtn">📸 Capture</button>
-                    <button class="btn-cam btn-retake hidden" id="retakeBtn">⟳ Retake</button>
+                    <button class="btn-cam btn-capture" id="captureBtn" type="button">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        <span>Capture</span>
+                    </button>
+                    <button class="btn-cam btn-retake hidden" id="retakeBtn" type="button">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                        <span>Retake</span>
+                    </button>
                 </div>
-                <div class="camera-status" id="cameraStatus">Camera ready</div>
             </div>
         </section>
 
@@ -950,24 +992,32 @@
         function setCameraStatus(text, state) {
             cameraStatus.textContent = text;
             previewContainer.classList.remove('camera-active', 'face-detected', 'face-warning');
+            cameraStatus.classList.remove('is-pulsing');
             if (state === 'detected') {
                 previewContainer.classList.add('face-detected');
                 cameraStatus.style.color = '#047857';
                 cameraStatus.style.backgroundColor = '#ecfdf5';
+                cameraStatus.style.borderColor = 'rgba(16, 185, 129, 0.35)';
             } else if (state === 'warning') {
                 previewContainer.classList.add('face-warning');
+                cameraStatus.classList.add('is-pulsing');
                 cameraStatus.style.color = '#b91c1c';
                 cameraStatus.style.backgroundColor = '#fef2f2';
+                cameraStatus.style.borderColor = 'rgba(239, 68, 68, 0.30)';
             } else if (state === 'searching') {
                 previewContainer.classList.add('camera-active');
+                cameraStatus.classList.add('is-pulsing');
                 cameraStatus.style.color = '#b45309';
                 cameraStatus.style.backgroundColor = '#fffbeb';
+                cameraStatus.style.borderColor = 'rgba(245, 158, 11, 0.35)';
             } else if (state === 'captured') {
                 cameraStatus.style.color = '#1d4ed8';
                 cameraStatus.style.backgroundColor = '#eff6ff';
+                cameraStatus.style.borderColor = 'rgba(67, 97, 238, 0.30)';
             } else {
                 cameraStatus.style.color = 'var(--text-light)';
                 cameraStatus.style.backgroundColor = '#f1f5f9';
+                cameraStatus.style.borderColor = 'rgba(148, 163, 184, 0.25)';
             }
         }
 
@@ -1072,13 +1122,36 @@
             const offsetX = (size - vw * scale) / 2;
             const offsetY = (size - vh * scale) / 2;
 
-            // Subtle gray inner guide ring when searching
+            // Biometric dial ticks + soft head-and-shoulders guide when searching
             if (boxes.length === 0) {
                 octx.save();
-                octx.strokeStyle = 'rgba(203, 213, 225, 0.45)';
+                const cx = size / 2;
+                const cy = size / 2;
+
+                // Subtle perimeter tick marks
+                octx.strokeStyle = 'rgba(226, 232, 240, 0.38)';
+                octx.lineWidth = 1.25;
+                const outerR = size * 0.455;
+                const innerR = size * 0.43;
+                for (let i = 0; i < 36; i++) {
+                    const ang = (i * Math.PI * 2) / 36;
+                    octx.beginPath();
+                    octx.moveTo(cx + Math.cos(ang) * innerR, cy + Math.sin(ang) * innerR);
+                    octx.lineTo(cx + Math.cos(ang) * outerR, cy + Math.sin(ang) * outerR);
+                    octx.stroke();
+                }
+
+                // Soft head oval guide
+                octx.strokeStyle = 'rgba(226, 232, 240, 0.42)';
                 octx.lineWidth = 1.5;
+                octx.setLineDash([5, 5]);
                 octx.beginPath();
-                octx.arc(size / 2, size / 2, size * 0.36, 0, Math.PI * 2);
+                octx.ellipse(cx, cy - size * 0.05, size * 0.175, size * 0.225, 0, 0, Math.PI * 2);
+                octx.stroke();
+
+                // Soft shoulder arc guide
+                octx.beginPath();
+                octx.arc(cx, cy + size * 0.46, size * 0.30, Math.PI * 1.18, Math.PI * 1.82);
                 octx.stroke();
                 octx.restore();
                 return;
@@ -1126,11 +1199,11 @@
 
                         if (boxes.length === 0) {
                             isFaceValid = false;
-                            setCameraStatus('🔍 Position your face inside the circle', 'warning');
+                            setCameraStatus('Position your face inside the circle', 'warning');
                             drawFaceOverlay([]);
                         } else if (boxes.length > 1) {
                             isFaceValid = false;
-                            setCameraStatus('⚠️ Multiple faces detected — only 1 person', 'warning');
+                            setCameraStatus('Multiple faces detected — only 1 person', 'warning');
                             drawFaceOverlay(boxes, 'warning');
                         } else {
                             const b = boxes[0];
@@ -1141,15 +1214,15 @@
 
                             if (relSize < 0.22) {
                                 isFaceValid = false;
-                                setCameraStatus('🔎 Move closer to the camera', 'searching');
+                                setCameraStatus('Move closer to the camera', 'searching');
                                 drawFaceOverlay(boxes, 'searching');
                             } else if (dist > 0.45) {
                                 isFaceValid = false;
-                                setCameraStatus('↔️ Center your face in the circle', 'searching');
+                                setCameraStatus('Center your face inside the circle', 'searching');
                                 drawFaceOverlay(boxes, 'searching');
                             } else {
                                 isFaceValid = true;
-                                setCameraStatus('✅ Face detected — tap Capture', 'detected');
+                                setCameraStatus('Face detected — tap Capture', 'detected');
                                 drawFaceOverlay(boxes, 'detected');
                             }
                         }
@@ -1159,7 +1232,7 @@
                 }
             } else if (!faceDetectorLoading && !faceDetector) {
                 isFaceValid = true;
-                setCameraStatus('📷 Camera ready — tap Capture', 'idle');
+                setCameraStatus('Camera ready — tap Capture', 'idle');
             }
 
             faceDetectionRaf = requestAnimationFrame(runFaceDetectionFrame);
@@ -1184,6 +1257,7 @@
                 month: 'short',
                 hour: '2-digit',
                 minute: '2-digit',
+                second: '2-digit',
                 hour12: true
             };
             document.getElementById('currentDateTime').textContent = now.toLocaleString('en-IN', opts);
@@ -1217,12 +1291,12 @@
                 captureBtn.disabled = false;
                 captureBtn.classList.remove('hidden');
                 retakeBtn.classList.add('hidden');
-                setCameraStatus('🔍 Starting face detector…', 'searching');
+                setCameraStatus('Starting face detector…', 'searching');
                 startFaceDetectionLoop();
             } catch (err) {
                 console.error('Camera error:', err);
                 stopFaceDetectionLoop();
-                setCameraStatus('⚠️ Camera unavailable. Please allow camera access.', 'warning');
+                setCameraStatus('Camera unavailable — allow access', 'warning');
                 isCameraReady = false;
                 captureBtn.disabled = true;
                 video.style.display = 'none';
@@ -1231,7 +1305,7 @@
                 placeholder.innerHTML = `
                     <span class="icon">🚫</span>
                     <span>Camera access denied or not available</span>
-                    <button class="retry-btn" id="retryCameraBtn">📷 Retry Camera</button>
+                    <button class="retry-btn" id="retryCameraBtn">Retry Camera</button>
                 `;
                 document.getElementById('retryCameraBtn').addEventListener('click', function(e) {
                     e.stopPropagation();
@@ -1246,7 +1320,11 @@
             canvas.width = vw;
             canvas.height = vh;
             const ctx = canvas.getContext('2d');
+            ctx.save();
+            ctx.translate(vw, 0);
+            ctx.scale(-1, 1);
             ctx.drawImage(video, 0, 0, vw, vh);
+            ctx.restore();
             imageDataUrl = canvas.toDataURL('image/jpeg', 0.92);
 
             stopFaceDetectionLoop();
@@ -1265,7 +1343,7 @@
 
             captureBtn.classList.add('hidden');
             retakeBtn.classList.remove('hidden');
-            setCameraStatus('✅ Selfie captured', 'captured');
+            setCameraStatus('Selfie captured', 'captured');
         }
 
         // ─── Capture ─────────────────────────────────────────────────
@@ -1304,7 +1382,7 @@
             previewContainer.classList.remove('has-image');
             retakeBtn.classList.add('hidden');
             captureBtn.classList.remove('hidden');
-            setCameraStatus('📷 Restarting camera...', 'idle');
+            setCameraStatus('Restarting camera…', 'idle');
             startWebcam();
         });
 
